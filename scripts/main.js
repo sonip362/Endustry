@@ -12,27 +12,30 @@ function populateEndustryResources() {
     if (Vars.world == null || Vars.state == null || Vars.state.isEditor()) return;
 
     var oreEndore = getBlock("ore-endore");
+    var oreCyllium = getBlock("ore-cyllium-ore");
     var shallowFlurin = getBlock("shallow-endoflurin");
     var deepFlurin = getBlock("deep-endoflurin");
-    if (oreEndore == null || shallowFlurin == null || deepFlurin == null) return;
+    if (oreEndore == null || oreCyllium == null || shallowFlurin == null || deepFlurin == null) return;
 
     var w = Vars.world.width();
     var h = Vars.world.height();
     var hasEndore = false;
+    var hasCyllium = false;
     var hasFlurin = false;
 
     // Check if the map already contains Endustry resources
-    for (var x = 0; x < w && (!hasEndore || !hasFlurin); x++) {
+    for (var x = 0; x < w && (!hasEndore || !hasCyllium || !hasFlurin); x++) {
         for (var y = 0; y < h; y++) {
             var tile = Vars.world.tile(x, y);
             if (tile == null) continue;
             if (tile.overlay() == oreEndore) hasEndore = true;
+            if (tile.overlay() == oreCyllium) hasCyllium = true;
             if (tile.floor() == shallowFlurin || tile.floor() == deepFlurin) hasFlurin = true;
-            if (hasEndore && hasFlurin) break;
+            if (hasEndore && hasCyllium && hasFlurin) break;
         }
     }
 
-    if (hasEndore && hasFlurin) return;
+    if (hasEndore && hasCyllium && hasFlurin) return;
 
     var seed = Math.floor(Math.random() * 1000000);
     for (var tx = 3; tx < w - 3; tx++) {
@@ -57,6 +60,15 @@ function populateEndustryResources() {
                 var nOre = Simplex.noise2d(seed + 53, 2, 0.5, 1.0 / 23.47, tx, ty);
                 if (nOre > 0.81) {
                     t.setOverlay(oreEndore);
+                    continue;
+                }
+            }
+
+            // Scatter natural Cyllium Ore veins if the map doesn't already have them
+            if (!hasCyllium && !floor.isLiquid && t.overlay() == Blocks.air) {
+                var nCyl = Simplex.noise2d(seed + 97, 2, 0.5, 1.0 / 24.5, tx, ty);
+                if (nCyl > 0.84) {
+                    t.setOverlay(oreCyllium);
                 }
             }
         }

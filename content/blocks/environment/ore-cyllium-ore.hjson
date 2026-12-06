@@ -1,0 +1,6 @@
+type: OreBlock
+itemDrop: cyllium-ore
+variants: 3
+oreDefault: true
+oreThreshold: 0.84
+oreScale: 24.5
