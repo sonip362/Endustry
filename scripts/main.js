@@ -128,7 +128,7 @@ function setupEndervineGenerator() {
 }
 
 function applyCustomIcons() {
-    var iconBlocks = ["endofluric-pump", "endospectrum"];
+    var iconBlocks = ["endofluric-pump", "endospectrum", "cyllium-foundry"];
     for (var i = 0; i < iconBlocks.length; i++) {
         var b = getBlock(iconBlocks[i]);
         var full = Core.atlas.find("endustry-" + iconBlocks[i] + "-full");
@@ -161,11 +161,44 @@ function setupCoreEnd() {
     });
 }
 
+function setupCylliumFoundry() {
+    var foundry = getBlock("cyllium-foundry");
+    if (foundry == null) return;
+
+    var CrafterBuild = Packages.mindustry.world.blocks.production.GenericCrafter.GenericCrafterBuild;
+    foundry.buildType = prov(function() {
+        return extend(CrafterBuild, foundry, {
+            _rotAngle: 0,
+            updateTile: function() {
+                this.super$updateTile();
+                if (this.efficiency > 0) {
+                    this._rotAngle += Time.delta * 2.5 * this.efficiency;
+                }
+            },
+            draw: function() {
+                this.super$draw();
+                var top = Core.atlas.find("endustry-cyllium-foundry-top");
+                if (top != null && top.found()) {
+                    Draw.z(Layer.blockOver);
+                    Draw.rect(top, this.x, this.y);
+                }
+                var rot = Core.atlas.find("endustry-cyllium-foundry-rotator");
+                if (rot != null && rot.found()) {
+                    Draw.z(Layer.blockOver + 0.1);
+                    Draw.rect(rot, this.x, this.y, this._rotAngle);
+                }
+                Draw.reset();
+            }
+        });
+    });
+}
+
 Events.on(EventType.ClientLoadEvent, cons(function(e) {
     try {
         setupEndofluricPump();
         setupEndervineGenerator();
         setupCoreEnd();
+        setupCylliumFoundry();
         applyCustomIcons();
     } catch (err) {
         Log.err("[Endustry] Failed to setup custom blocks: " + err);

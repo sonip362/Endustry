@@ -1,0 +1,7 @@
+type: item
+name: "Cyllium Shard"
+description: "Refined, high-density Cyllium crystal forged with Endoflurin."
+color: "e5c2aa"
+hardness: 3
+cost: 2.0
+alwaysUnlocked: true

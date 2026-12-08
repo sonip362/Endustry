@@ -1,0 +1,42 @@
+type: GenericCrafter
+name: "Cyllium Foundry"
+description: "A 3x3 industrial foundry that refines Cyllium Ore into Cyllium Shards using electrical power and Endoflurin."
+size: 3
+health: 420
+hasPower: true
+hasItems: true
+hasLiquids: true
+itemCapacity: 15
+liquidCapacity: 30
+craftTime: 60
+craftEffect: smeltsmoke
+ambientSound: loopMachine
+ambientSoundVolume: 0.06
+consumes: {
+  power: 2.5
+  items: [
+    cyllium-ore/2
+  ]
+  liquid: endoflurin/0.15
+}
+outputItem: cyllium-shard/1
+drawer: {
+  type: DrawMulti
+  drawers: [
+    {
+      type: DrawDefault
+    }
+    {
+      type: DrawGlowRegion
+      suffix: "-glow"
+      color: "e5c2aa"
+    }
+  ]
+}
+requirements: [
+  endore/60
+  end-shard/30
+  cyllium-ore/40
+]
+category: crafting
+alwaysUnlocked: true

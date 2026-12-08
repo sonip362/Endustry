@@ -76,6 +76,25 @@ ammoTypes: {
     smokeEffect: shootSmallSmoke
     hitEffect: hitBulletColor
   }
+  cyllium-ore: {
+    type: BasicBulletType
+    speed: 7.0
+    damage: 22
+    lifetime: 29
+    width: 8
+    height: 11
+    ammoMultiplier: 3
+    pierce: true
+    pierceCap: 2
+    frontColor: "ffffff"
+    backColor: "edb8a3"
+    trailColor: "edb8a3"
+    trailWidth: 1.8
+    trailLength: 7
+    shootEffect: shootSmall
+    smokeEffect: shootSmallSmoke
+    hitEffect: hitBulletColor
+  }
 }
 consumes: {
   power: 1.5
