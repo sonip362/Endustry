@@ -1,8 +1,9 @@
 # Mod archive builds
 *.zip
 
-# Local tooling & reference images
+# Local tooling, website & reference images
 tools/
+website/
 *.jpg
 *.jpeg
 
