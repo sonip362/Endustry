@@ -7,5 +7,9 @@ liquidPressure: 1.05
 requirements: [
   endore/1
 ]
+
+junctionReplacement: endospheric-junction
+bridgeReplacement: endospheric-bridge
+
 category: liquid
 alwaysUnlocked: true

@@ -8,5 +8,9 @@ displayedSpeed: 8.4
 requirements: [
   endore/1
 ]
+
+junctionReplacement: enduct-junction
+bridgeReplacement: enduct-bridge
+
 category: distribution
 alwaysUnlocked: true
