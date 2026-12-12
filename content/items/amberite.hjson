@@ -1,0 +1,8 @@
+type: item
+name: "Amberite"
+description: "Combustible golden-amber mineral native to Endustry deposits. Useful as fuel and in advanced synthesis."
+color: "ffd711"
+hardness: 2
+flammability: 0.7
+cost: 1.2
+alwaysUnlocked: true

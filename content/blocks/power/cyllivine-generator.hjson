@@ -9,7 +9,7 @@ hasLiquids: true
 itemCapacity: 20
 liquidCapacity: 40
 itemDuration: 240
-powerProduction: 14.0
+powerProduction: 21.0
 heating: 0.0033
 coolantPower: 0.1
 flashThreshold: 0.46

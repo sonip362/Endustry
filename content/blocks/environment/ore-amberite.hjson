@@ -1,0 +1,6 @@
+type: OreBlock
+itemDrop: amberite
+variants: 3
+oreDefault: true
+oreThreshold: 0.83
+oreScale: 24.0
