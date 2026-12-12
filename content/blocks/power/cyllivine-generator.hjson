@@ -1,0 +1,36 @@
+type: NuclearReactor
+name: "Cyllivine Generator"
+description: "High-output 3x3 End-reactor fueled by Cyllium Ore. Requires Endoflurin coolant in the central chamber; side heat bars shift from yellow to red as it overheats."
+size: 3
+health: 650
+hasPower: true
+hasItems: true
+hasLiquids: true
+itemCapacity: 20
+liquidCapacity: 40
+itemDuration: 240
+powerProduction: 14.0
+heating: 0.0033
+coolantPower: 0.1
+flashThreshold: 0.46
+coolColor: "ffffff00"
+hotColor: "ff2b1a88"
+fuelItem: cyllium-ore
+explosionRadius: 16
+explosionDamage: 1000
+ambientSound: loopHum
+ambientSoundVolume: 0.08
+consumes: {
+  items: [
+    cyllium-ore/1
+  ]
+  liquid: endoflurin/0.12
+}
+requirements: [
+  endore/180
+  end-shard/80
+  cyllium-ore/100
+  cyllium-shard/40
+]
+category: power
+alwaysUnlocked: true
