@@ -1,0 +1,16 @@
+type: Wall
+name: "Amber Wall"
+description: "A dense Amberite defensive wall. Insulated against power arcs, absorbs lasers, and deflects bullets with burning amber energy."
+size: 1
+health: 620
+insulated: true
+absorbLasers: true
+chanceDeflect: 20
+flashHit: true
+flashColor: "ffd711"
+requirements: [
+  amberite/6
+]
+category: defense
+research: end-wall
+alwaysUnlocked: true

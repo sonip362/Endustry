@@ -1,0 +1,11 @@
+type: Wall
+name: "Large End Wall"
+description: "A reinforced 2x2 Endore defensive wall."
+size: 2
+health: 1440
+requirements: [
+  endore/24
+]
+category: defense
+research: end-wall
+alwaysUnlocked: true

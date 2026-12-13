@@ -1,0 +1,10 @@
+type: Wall
+name: "End Wall"
+description: "A basic Endore defensive wall. Protects structures from early enemy attacks."
+size: 1
+health: 360
+requirements: [
+  endore/6
+]
+category: defense
+alwaysUnlocked: true

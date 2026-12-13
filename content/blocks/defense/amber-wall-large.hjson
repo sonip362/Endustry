@@ -1,0 +1,16 @@
+type: Wall
+name: "Large Amber Wall"
+description: "A heavy 2x2 Amberite defensive wall. Insulated against power arcs, absorbs lasers, and deflects bullets with burning amber energy."
+size: 2
+health: 2480
+insulated: true
+absorbLasers: true
+chanceDeflect: 20
+flashHit: true
+flashColor: "ffd711"
+requirements: [
+  amberite/24
+]
+category: defense
+research: amber-wall
+alwaysUnlocked: true
