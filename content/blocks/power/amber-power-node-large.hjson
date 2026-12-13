@@ -1,0 +1,17 @@
+type: PowerNode
+name: "Large Amber Power Node"
+description: "A 2x2 high-capacity Amberite power node with extended laser range and connection limit."
+size: 2
+health: 220
+maxNodes: 15
+laserRange: 15.0
+laserColor1: "ffd711"
+laserColor2: "7a5a08"
+requirements: [
+  endore/10
+  amberite/6
+  cyllium-ore/4
+]
+category: power
+research: end-node
+alwaysUnlocked: true

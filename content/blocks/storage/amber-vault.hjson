@@ -1,0 +1,13 @@
+type: StorageBlock
+name: "Amber Vault"
+description: "A 2x2 armored Amberite storage vault. Stores items or expands Core: End's capacity when placed adjacent to it."
+size: 2
+health: 480
+itemCapacity: 600
+requirements: [
+  endore/40
+  amberite/30
+  cyllium-ore/20
+]
+category: effect
+alwaysUnlocked: true

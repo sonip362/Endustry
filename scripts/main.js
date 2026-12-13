@@ -284,29 +284,29 @@ function setupCytrophillionTurret() {
                 var cdReg = Core.atlas.find("endustry-cytrophillion-turret-cooldown");
                 if (cdReg != null && cdReg.found()) {
                     var chargeFrac = 0;
-                        var shooting = (typeof this.isShooting === "function") ? this.isShooting() : !!this.isShooting;
-                        if (shooting) {
-                            chargeFrac = Math.max(0, Math.min(1, this.reloadCounter / turret.reload));
-                        }
-                        Tmp.c1.set(cCool).lerp(cCharge, chargeFrac);
-                        Draw.z(Layer.turret + 0.06);
-                        Draw.color(Tmp.c1, 0.95);
-                        Draw.rect(cdReg, rx, ry, rot);
+                    var shooting = (typeof this.isShooting === "function") ? this.isShooting() : !!this.isShooting;
+                    if (shooting) {
+                        chargeFrac = Math.max(0, Math.min(1, this.reloadCounter / turret.reload));
                     }
-
-                    // 3. Heat glow on shot
-                    var heatReg = Core.atlas.find("endustry-cytrophillion-turret-heat");
-                    if (heatReg != null && heatReg.found() && this.heat > 0.01) {
-                        Draw.z(Layer.turret + 0.07);
-                        Draw.blend(Blending.additive);
-                        Draw.color(cHeat, Math.min(1, this.heat));
-                        Draw.rect(heatReg, rx, ry, rot);
-                        Draw.blend();
-                    }
-
-                    Draw.reset();
+                    Tmp.c1.set(cCool).lerp(cCharge, chargeFrac);
+                    Draw.z(Layer.turret + 0.06);
+                    Draw.color(Tmp.c1, 0.95);
+                    Draw.rect(cdReg, rx, ry, rot);
                 }
-            });
+
+                // 3. Heat glow on shot
+                var heatReg = Core.atlas.find("endustry-cytrophillion-turret-heat");
+                if (heatReg != null && heatReg.found() && this.heat > 0.01) {
+                    Draw.z(Layer.turret + 0.07);
+                    Draw.blend(Blending.additive);
+                    Draw.color(cHeat, Math.min(1, this.heat));
+                    Draw.rect(heatReg, rx, ry, rot);
+                    Draw.blend();
+                }
+
+                Draw.reset();
+            }
+        });
     });
 }
 

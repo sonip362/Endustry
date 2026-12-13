@@ -1,0 +1,18 @@
+type: Battery
+name: "Amber Battery"
+description: "Stores surplus electrical energy in dense Amberite cells to prevent brownouts during heavy turret fire."
+size: 1
+health: 120
+hasPower: true
+emptyLightColor: "5e4710"
+fullLightColor: "ffd711"
+consumes: {
+  powerBuffered: 5000
+}
+requirements: [
+  endore/8
+  amberite/12
+]
+category: power
+research: end-node
+alwaysUnlocked: true
