@@ -1,0 +1,118 @@
+type: ItemTurret
+name: "Cytrophillion Turret"
+description: "Heavy 3x3 End-forged cannon. Fires high-impact Cyllium and Amberite rounds, powered and cooled by Endoflurin."
+size: 3
+health: 1350
+range: 270
+reload: 45
+recoil: 2.5
+recoilTime: 16
+inaccuracy: 1.5
+rotateSpeed: 4.5
+shootSound: shootArtillery
+targetAir: true
+targetGround: true
+coolantMultiplier: 2.0
+drawer: {
+  type: DrawTurret
+  parts: [
+    {
+      type: RegionPart
+      suffix: "-side-l"
+      under: false
+      layerOffset: 0.01
+      progress: recoil
+      moveX: -2.0
+      moveY: -3.5
+    }
+    {
+      type: RegionPart
+      suffix: "-side-r"
+      under: false
+      layerOffset: 0.01
+      progress: recoil
+      moveX: 2.0
+      moveY: -3.5
+    }
+  ]
+}
+ammoTypes: {
+  cyllium-ore: {
+    type: BasicBulletType
+    speed: 8.5
+    damage: 48
+    lifetime: 32
+    width: 10
+    height: 14
+    ammoMultiplier: 3
+    pierce: true
+    pierceCap: 2
+    splashDamage: 20
+    splashDamageRadius: 18
+    frontColor: "ffffff"
+    backColor: "edb8a3"
+    trailColor: "edb8a3"
+    trailWidth: 2.2
+    trailLength: 8
+    shootEffect: shootBig
+    smokeEffect: shootBigSmoke
+    hitEffect: flakExplosion
+  }
+  cyllium-shard: {
+    type: BasicBulletType
+    speed: 10.0
+    damage: 85
+    lifetime: 27
+    width: 11
+    height: 16
+    ammoMultiplier: 4
+    pierce: true
+    pierceCap: 4
+    splashDamage: 32
+    splashDamageRadius: 24
+    frontColor: "ffffff"
+    backColor: "e5c2aa"
+    trailColor: "e5c2aa"
+    trailWidth: 2.6
+    trailLength: 10
+    shootEffect: shootBig
+    smokeEffect: shootBigSmoke
+    hitEffect: hitBulletColor
+  }
+  amberite: {
+    type: BasicBulletType
+    speed: 8.0
+    damage: 64
+    lifetime: 34
+    width: 11
+    height: 15
+    ammoMultiplier: 3
+    splashDamage: 45
+    splashDamageRadius: 32
+    status: burning
+    statusDuration: 180
+    frontColor: "fff4b8"
+    backColor: "ffd711"
+    trailColor: "ffd711"
+    trailWidth: 2.4
+    trailLength: 9
+    shootEffect: shootBig
+    smokeEffect: shootBigSmoke
+    hitEffect: blastExplosion
+  }
+}
+consumes: {
+  power: 3.0
+  coolant: {
+    amount: 0.25
+    optional: true
+  }
+}
+requirements: [
+  endore/150
+  cyllium-ore/90
+  cyllium-shard/45
+  end-shard/60
+]
+category: turret
+alwaysUnlocked: true

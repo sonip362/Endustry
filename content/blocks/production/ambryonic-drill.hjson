@@ -1,0 +1,26 @@
+type: Drill
+name: "Ambryonic Drill"
+description: "A 2x2 high-torque rotary drill built from Cyllium. Requires 500/s power and Endoflurin to extract hard Amberite deposits."
+size: 2
+tier: 3
+health: 360
+drillTime: 110
+warmupSpeed: 0.02
+rotateSpeed: 7.0
+drawMineItem: true
+ambientSound: loopDrill
+ambientSoundVolume: 0.07
+hasPower: true
+hasLiquids: true
+liquidCapacity: 25
+consumes: {
+  power: 8.34
+  liquid: endoflurin/0.15
+}
+requirements: [
+  cyllium-ore/45
+  cyllium-shard/25
+]
+category: production
+research: endothermic-drill
+alwaysUnlocked: true
