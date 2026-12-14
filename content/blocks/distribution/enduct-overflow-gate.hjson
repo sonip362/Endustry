@@ -1,0 +1,10 @@
+type: OverflowGate
+name: "Enduct Overflow Gate"
+description: "Passes items straight ahead unless the front output is blocked, in which case it redirects them to the sides."
+health: 60
+requirements: [
+  endore/2
+]
+category: distribution
+research: enduct-sorter
+alwaysUnlocked: true

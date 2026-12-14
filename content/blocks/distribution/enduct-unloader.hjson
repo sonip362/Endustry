@@ -1,0 +1,12 @@
+type: Unloader
+name: "Enduct Unloader"
+description: "Extracts a selected item from adjacent storage vaults, cores, or factories onto Enduct Conveyors."
+health: 70
+speed: 11
+requirements: [
+  endore/15
+  cyllium-ore/10
+]
+category: effect
+research: amber-vault
+alwaysUnlocked: true

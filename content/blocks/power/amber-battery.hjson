@@ -6,6 +6,18 @@ health: 120
 hasPower: true
 emptyLightColor: "5e4710"
 fullLightColor: "ffd711"
+drawer: {
+  type: DrawMulti
+  drawers: [
+    {
+      type: DrawDefault
+    }
+    {
+      type: DrawRegion
+      suffix: "-top"
+    }
+  ]
+}
 consumes: {
   powerBuffered: 5000
 }

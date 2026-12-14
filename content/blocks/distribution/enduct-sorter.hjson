@@ -1,0 +1,10 @@
+type: Sorter
+name: "Enduct Sorter"
+description: "Outputs the selected item straight ahead and routes all other items to the sides."
+health: 60
+requirements: [
+  endore/2
+]
+category: distribution
+research: enduct-router
+alwaysUnlocked: true
