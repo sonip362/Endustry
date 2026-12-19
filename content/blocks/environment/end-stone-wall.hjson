@@ -1,0 +1,5 @@
+type: StaticWall
+name: "End Stone Wall"
+description: "Impassable wall of pale End stone."
+variants: 3
+solid: true

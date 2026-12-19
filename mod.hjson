@@ -2,8 +2,7 @@ name: "endustry"
 displayName: "[#b86bff]Endustry[]"
 author: "Endustry Team"
 description: '''
-Step into the abyss. Endustry brings the alien, desolate, and heavily resource-rich atmosphere of Minecraft's End dimension to Mindustry.
-Rebuild, automate, and defend in a gravity-defying void where energy, genetics, and alien flora collide.
+Endustry brings Minecraft's End dimension into Mindustry with natural Endore and Cyllium ores, Endoflurin pools, custom logistics, turrets, generators, and the playable Endreospore core unit.
 '''
 version: "0.1.1"
 minGameVersion: "136"

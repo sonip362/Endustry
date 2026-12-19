@@ -1,0 +1,8 @@
+type: Floor
+name: "Ender Slate"
+description: "Turquoise-tinted slate flooring shaped by End-dimension energy."
+variants: 3
+speedMultiplier: 1.0
+dragMultiplier: 1.0
+wall: ender-slate-wall
+decoration: ender-boulder

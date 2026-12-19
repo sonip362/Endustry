@@ -1,0 +1,5 @@
+type: StaticWall
+name: "Ender Slate Wall"
+description: "Dense turquoise-tinted rock wall."
+variants: 3
+solid: true

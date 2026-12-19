@@ -1,0 +1,4 @@
+type: Prop
+name: "End Boulder"
+description: "Scattered chunks of weathered End stone."
+variants: 2
