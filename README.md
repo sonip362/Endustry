@@ -2,35 +2,55 @@
   <img src="sprites-override/ui/logo.png" alt="Endustry Logo" width="520" />
 </p>
 
-
+# Endustry
+Endustry brings Minecraft's End dimension into Mindustry with natural Endore, Cyllium, and Amberite ores, Endoflurin pools, custom logistics, turrets, generators, planet **Enderia**, and the playable Endreospore core unit.
 
 ![Endustry In-Game Preview](docs/preview.webp)
 
-## Implemented Content (Tier 1)
+## Implemented Content
 
-### Core & Player Unit
+### Planet & Sectors
+- **Enderia** (`enderia`) — Void-lit End planet with custom `itemWhitelist` and full **Core: End** tech tree.
+- **Pale Thresholds** (`pale-thresholds`, Sector 0) — Starter landing sector with fog of war enabled.
+
+### Core, Storage & Units
 - **Core: End** (`core-end`) — `3×3` starter command core with pulsing void glow.
-- **Endreospore** (`endreospore`) — Flying starter core builder/miner unit with turquoise mining beam, dual auto/manual blasters, and health-cell indicator.
+- **Amber Vault** (`amber-vault`) — `2×2` armored Amberite storage vault.
+- **Endreospore** (`endreospore`) — Flying starter core builder/miner unit with turquoise mining beam, auto/manual dual blasters, and health-cell indicator.
+- **Endo** (`endo`) — Light flying skirmisher unit armed with twin turquoise blasters.
 
 ### Resources & Environment
-- **Endore** (`endore` / `ore-endore`) — Foundational End-dimension mineral that spawns naturally on maps.
-- **End Shard** (`end-shard`) — Refined crystalline Endore shard.
-- **Endoflurin** (`endoflurin` / `shallow-endoflurin`, `deep-endoflurin`) — Violet End-dimension fluid spawning in natural pools, used as a coolant and booster.
+- **Endore** (`endore` / `ore-endore`), **End Shard** (`end-shard`)
+- **Cyllium Ore** (`cyllium-ore` / `ore-cyllium-ore`), **Cyllium Shard** (`cyllium-shard`)
+- **Amberite** (`amberite` / `ore-amberite`) — Hard golden-amber ore mined exclusively by Ambryonic Drill.
+- **Endoflurin** (`endoflurin` / `shallow-endoflurin`, `deep-endoflurin`) — Violet End fluid used as coolant and booster.
+- **Terrain Sets**: `End Stone` (`end-stone`, `end-stone-wall`, `end-boulder`) and `Ender Slate` (`ender-slate`, `ender-slate-wall`, `ender-boulder`).
 
 ### Production & Power
 - **Endothermic Drill** (`endothermic-drill`) — `2×2` rotary drill boosted by Endoflurin.
+- **Ambryonic Drill** (`ambryonic-drill`) — `2×2` high-torque drill requiring `500/s` power and Endoflurin to mine Amberite.
 - **Endofluric Pump** (`endofluric-pump`) — `2×2` power-free rotary fluid pump.
-- **Endervine Generator** (`endervine-generator`) — `2×2` Endore-burning power generator (2× power output when boosted by Endoflurin).
-- **Endryogenic Synthesiser** (`endryogenic-synthesiser`) — `2×2` powered crafter that refines Endore into End Shards.
-- **End Node** (`end-node`) — `1×1` power node with turquoise power-state lasers.
+- **Endervine Generator** (`endervine-generator`) — `2×2` Endore generator (`2×` output with Endoflurin).
+- **Cyllivine Generator** (`cyllivine-generator`) — `3×3` Cyllium Ore reactor (`1,260/s`) with soft yellow→orange→red side heat bars and Endoflurin cooling.
+- **Endryogenic Synthesiser** (`endryogenic-synthesiser`) — Refines Endore into End Shards.
+- **Cyllium Foundry** (`cyllium-foundry`) — `3×3` crafter refining Cyllium Ore into Cyllium Shards.
+- **End Node** (`end-node`), **Large Amber Power Node** (`amber-power-node-large`), **Amber Battery** (`amber-battery`).
 
 ### Logistics
-- **Enduct Suite**: `Enduct Conveyor`, `Enduct Router`, `Enduct Distributor`, `Enduct Junction`, `Enduct Bridge`.
-- **Endospheric Suite**: `Endospheric Tube`, `Endospheric Router`, `Endospheric Tank`, `Endospheric Junction`, `Endospheric Bridge`.
+- **Enduct Suite**: `Conveyor`, `Router`, `Distributor`, `Junction`, `Bridge`, `Unloader`, `Sorter`, `Overflow Gate`.
+- **Endospheric Suite**: `Tube`, `Router`, `Tank`, `Junction`, `Bridge`.
 
 ### Defense
-- **Endospectrum** (`endospectrum`) — `2×2` powered Salvo-style burst turret firing `Endore` or piercing `End Shard` rounds, cooled by `Endoflurin`.
+- **Endospectrum** (`endospectrum`) — `2×2` powered Salvo-style burst turret (`Endore`, `End Shard`, `Cyllium Ore`).
+- **Cytrophillion Turret** (`cytrophillion-turret`) — `3×3` heavy cannon (`Cyllium Ore`, `Cyllium Shard`, `Amberite`) with Endoflurin, charge/cooldown, and heat indicators.
+- **Walls**: `End Wall` (`1×1` & `2×2`) and `Amber Wall` (`1×1` & `2×2` — insulated, absorbs lasers, deflects bullets with burning effect).
+
+### Home Screen
+- Custom **Endustry** voxel logo and **Pale Thresholds** menu background with fast animated **Endreospore** flyers.
 
 ## Installation
-1. Copy `Endustry.zip` (or the `E:\Endustry` folder) into your Mindustry `mods/` directory (`%APPDATA%\Mindustry\mods\`).
-2. Launch Mindustry and enable **Endustry** in the **Mods** menu.
+1. Download `Endustry.zip` from [Releases](https://github.com/sonip362/Endustry/releases).
+2. Place it in your Mindustry `mods/` directory (`%APPDATA%\Mindustry\mods\`), or import it via **Mods → Import Mod** in-game.
+
+## Contributing
+See [CONTRIBUTING.md](CONTRIBUTING.md) and our LibreSprite palette at [docs/endustry-palette.gpl](docs/endustry-palette.gpl).
