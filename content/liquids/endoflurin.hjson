@@ -5,4 +5,5 @@ color: "a66be3"
 heatCapacity: 0.6
 viscosity: 0.5
 temperature: 0.35
+research: core-end
 alwaysUnlocked: true

@@ -4,4 +4,5 @@ description: "Raw End-forged mineral infused with soft turquoise void energy."
 color: "54988a"
 hardness: 1
 cost: 1.0
+research: core-end
 alwaysUnlocked: true

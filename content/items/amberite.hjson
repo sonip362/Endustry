@@ -5,4 +5,4 @@ color: "ffd711"
 hardness: 3
 flammability: 0.7
 cost: 1.2
-alwaysUnlocked: true
+research: endore

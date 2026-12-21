@@ -34,4 +34,4 @@ requirements: [
   endore/40
 ]
 category: crafting
-alwaysUnlocked: true
+research: core-end

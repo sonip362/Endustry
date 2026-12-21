@@ -1,0 +1,45 @@
+name: "Endo"
+description: "A light End-dimension flying skirmisher armed with twin turquoise blasters."
+type: flying
+flying: true
+health: 160
+armor: 1
+speed: 2.8
+accel: 0.1
+drag: 0.05
+rotateSpeed: 10
+hitSize: 10
+engineOffset: 6.5
+engineSize: 2.2
+engineColor: "81cbb9"
+targetAir: true
+targetGround: true
+weapons: [
+  {
+    name: "endo-weapon"
+    x: 4.5
+    y: 1.5
+    mirror: true
+    reload: 22
+    alternate: true
+    rotate: true
+    rotateSpeed: 20
+    ejectEffect: none
+    shootSound: shootAlpha
+    bullet: {
+      type: BasicBulletType
+      speed: 5.5
+      damage: 14
+      lifetime: 32
+      width: 6.0
+      height: 8.5
+      frontColor: "ffffff"
+      backColor: "81cbb9"
+      trailColor: "4dbba4"
+      trailWidth: 1.5
+      trailLength: 5
+      hitEffect: hitLaser
+      despawnEffect: hitLaser
+    }
+  }
+]

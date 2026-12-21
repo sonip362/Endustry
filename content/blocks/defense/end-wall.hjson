@@ -7,4 +7,5 @@ requirements: [
   endore/6
 ]
 category: defense
+research: core-end
 alwaysUnlocked: true

@@ -4,4 +4,4 @@ description: "Dense End-dimension mineral ore. Refined into Cyllium Shards and u
 color: "edb8a3"
 hardness: 2
 cost: 1.5
-alwaysUnlocked: true
+research: endore

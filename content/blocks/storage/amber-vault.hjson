@@ -10,4 +10,4 @@ requirements: [
   cyllium-ore/20
 ]
 category: effect
-alwaysUnlocked: true
+research: core-end

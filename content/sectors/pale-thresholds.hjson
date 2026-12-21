@@ -1,0 +1,8 @@
+planet: enderia
+sector: 0
+difficulty: 1
+captureWave: 12
+alwaysUnlocked: true
+research: core-end
+allowLaunchLoadout: false
+allowLaunchSchematics: false

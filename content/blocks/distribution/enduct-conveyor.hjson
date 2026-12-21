@@ -13,4 +13,5 @@ junctionReplacement: enduct-junction
 bridgeReplacement: enduct-bridge
 
 category: distribution
+research: core-end
 alwaysUnlocked: true

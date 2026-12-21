@@ -12,4 +12,5 @@ junctionReplacement: endospheric-junction
 bridgeReplacement: endospheric-bridge
 
 category: liquid
+research: core-end
 alwaysUnlocked: true

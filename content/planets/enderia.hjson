@@ -1,0 +1,72 @@
+localizedName: "Enderia"
+description: "An alien void-lit world of pale End stone, turquoise Ender Slate, and glowing Endoflurin basins."
+parent: sun
+solarSystem: sun
+radius: 1.2
+minZoom: 0.6
+camRadius: 1.2
+visible: true
+accessible: true
+hasAtmosphere: true
+atmosphereColor: "a66be3"
+atmosphereRadIn: 0.02
+atmosphereRadOut: 0.3
+startSector: 0
+sectorSize: 1
+alwaysUnlocked: true
+clearSectorOnLose: true
+allowLaunchToNumbered: false
+defaultCore: "core-end"
+unlockedOnLand: [
+  "core-end"
+]
+itemWhitelist: [
+  endore
+  end-shard
+  cyllium-ore
+  cyllium-shard
+  amberite
+]
+generator: SerpuloPlanetGenerator
+mesh: [
+  {
+    type: NoiseMesh
+    planet: enderia
+    seed: 42
+    color1: "231c30"
+    color2: "4dbba4"
+    divisions: 5
+    radius: 1.2
+    octaves: 4
+    persistence: 0.68
+    scale: 0.9
+    mag: 1.25
+  },
+  {
+    type: NoiseMesh
+    planet: enderia
+    seed: 77
+    color1: "bdb684"
+    color2: "dfd9a8"
+    divisions: 5
+    radius: 1.22
+    octaves: 5
+    persistence: 0.78
+    scale: 1.15
+    mag: 0.9
+  }
+]
+cloudMesh: [
+  {
+    type: HexSkyMesh
+    planet: enderia
+    speed: 1.2
+    divisions: 6
+    radius: 0.12
+    color: "a66be388"
+    octaves: 3
+    persistence: 0.6
+    scl: 0.9
+    thresh: 0.48
+  }
+]

@@ -115,4 +115,4 @@ requirements: [
   end-shard/60
 ]
 category: turret
-alwaysUnlocked: true
+research: endospectrum

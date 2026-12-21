@@ -1,99 +1,22 @@
 // ==============================================================================
-// Endustry - Natural World Generation Helper (Endore & Endoflurin)
+// Endustry - Custom Block Logic & Enderia Fog Rules
 // ==============================================================================
-
-var Simplex = Packages.arc.util.noise.Simplex;
 
 function getBlock(name) {
     return Vars.content.block("endustry-" + name) || Vars.content.block(name);
 }
 
-function populateEndustryResources() {
-    if (Vars.world == null || Vars.state == null || Vars.state.isEditor()) return;
-
-    var oreEndore = getBlock("ore-endore");
-    var oreCyllium = getBlock("ore-cyllium-ore");
-    var oreAmberite = getBlock("ore-amberite");
-    var shallowFlurin = getBlock("shallow-endoflurin");
-    var deepFlurin = getBlock("deep-endoflurin");
-    if (oreEndore == null || oreCyllium == null || oreAmberite == null || shallowFlurin == null || deepFlurin == null) return;
-
-    var w = Vars.world.width();
-    var h = Vars.world.height();
-    var hasEndore = false;
-    var hasCyllium = false;
-    var hasAmberite = false;
-    var hasFlurin = false;
-
-    // Check if the map already contains Endustry resources
-    for (var x = 0; x < w && (!hasEndore || !hasCyllium || !hasAmberite || !hasFlurin); x++) {
-        for (var y = 0; y < h; y++) {
-            var tile = Vars.world.tile(x, y);
-            if (tile == null) continue;
-            if (tile.overlay() == oreEndore) hasEndore = true;
-            if (tile.overlay() == oreCyllium) hasCyllium = true;
-            if (tile.overlay() == oreAmberite) hasAmberite = true;
-            if (tile.floor() == shallowFlurin || tile.floor() == deepFlurin) hasFlurin = true;
-            if (hasEndore && hasCyllium && hasAmberite && hasFlurin) break;
-        }
-    }
-
-    if (hasEndore && hasCyllium && hasAmberite && hasFlurin) return;
-
-    var seed = Math.floor(Math.random() * 1000000);
-    for (var tx = 3; tx < w - 3; tx++) {
-        for (var ty = 3; ty < h - 3; ty++) {
-            var t = Vars.world.tile(tx, ty);
-            if (t == null || t.solid() || t.build != null) continue;
-
-            var floor = t.floor();
-            if (floor == null) continue;
-
-            // Scatter medium-sized natural Endoflurin pools on non-liquid floors
-            if (!hasFlurin && !floor.isLiquid) {
-                var nPool = Simplex.noise2d(seed + 17, 3, 0.45, 1.0 / 42.0, tx, ty);
-                if (nPool > 0.68) {
-                    t.setFloor(nPool > 0.74 ? deepFlurin : shallowFlurin);
-                    continue;
-                }
-            }
-
-            // Scatter natural Endore veins if the map doesn't already have them
-            if (!hasEndore && !floor.isLiquid && t.overlay() == Blocks.air) {
-                var nOre = Simplex.noise2d(seed + 53, 2, 0.5, 1.0 / 23.47, tx, ty);
-                if (nOre > 0.81) {
-                    t.setOverlay(oreEndore);
-                    continue;
-                }
-            }
-
-            // Scatter natural Cyllium Ore veins if the map doesn't already have them
-            if (!hasCyllium && !floor.isLiquid && t.overlay() == Blocks.air) {
-                var nCyl = Simplex.noise2d(seed + 97, 2, 0.5, 1.0 / 24.5, tx, ty);
-                if (nCyl > 0.84) {
-                    t.setOverlay(oreCyllium);
-                    continue;
-                }
-            }
-
-            // Scatter natural Amberite veins if the map doesn't already have them
-            if (!hasAmberite && !floor.isLiquid && t.overlay() == Blocks.air) {
-                var nAmb = Simplex.noise2d(seed + 131, 2, 0.5, 1.0 / 24.0, tx, ty);
-                if (nAmb > 0.83) {
-                    t.setOverlay(oreAmberite);
-                }
-            }
-        }
-    }
-
-    Log.info("[Endustry] Populated natural Endore & Endoflurin deposits.");
-}
-
+// Keep map rules untouched except ensuring Fog of War matches the map in Enderia campaign sectors.
 Events.on(EventType.WorldLoadEvent, cons(function (e) {
     try {
-        populateEndustryResources();
+        if (Vars.state == null || !Vars.state.isCampaign()) return;
+        var sec = Vars.state.getSector();
+        if (sec != null && sec.planet != null && ("" + sec.planet.name) === "endustry-enderia") {
+            Vars.state.rules.fog = true;
+            Vars.state.rules.staticFog = true;
+        }
     } catch (err) {
-        Log.err("[Endustry] Failed to populate natural resources: " + err);
+        Log.err("[Endustry] Failed to apply fog rule: " + err);
     }
 }));
 
@@ -352,6 +275,81 @@ function setupAmberWalls() {
     }
 }
 
+function setupEnderiaMenu() {
+    if (Vars.ui == null || Vars.ui.menufrag == null) return;
+
+    var MenuRenderer = Packages.mindustry.graphics.MenuRenderer;
+    var bg = Core.atlas.find("endustry-menu-bg");
+    var rSpore = Core.atlas.find("endustry-endreospore");
+
+    var flyers = [];
+    for (var i = 0; i < 6; i++) {
+        flyers.push({
+            u: Math.random(),
+            v: Math.random(),
+            speed: 0.14 + Math.random() * 0.08,
+            angle: 18 + Math.random() * 24,
+            scale: 0.9 + Math.random() * 0.35
+        });
+    }
+
+    var customRenderer = extend(MenuRenderer, {
+        render: function () {
+            var sw = Core.graphics.getWidth();
+            var sh = Core.graphics.getHeight();
+
+            Draw.reset();
+            var oldProj = new Packages.arc.math.Mat(Draw.proj());
+            Draw.proj().setOrtho(0, 0, sw, sh);
+
+            Draw.color(Color.valueOf("14121d"));
+            Fill.rect(sw * 0.5, sh * 0.5, sw, sh);
+            Draw.color(Color.white);
+
+            // Cover-fit screenshot to fill any screen aspect ratio
+            if (bg != null && bg.found()) {
+                var bw = bg.width;
+                var bh = bg.height;
+                var scale = Math.max(sw / bw, sh / bh);
+                Draw.rect(bg, sw * 0.5, sh * 0.5, bw * scale, bh * scale);
+            }
+
+            // Fast Endreospore flyers with soft shadows
+            if (rSpore != null && rSpore.found()) {
+                var dt = Math.min(Core.graphics.getDeltaTime(), 0.05);
+                var baseSize = Math.max(sw, sh) * 0.042;
+                for (var j = 0; j < flyers.length; j++) {
+                    var f = flyers[j];
+                    var rad = f.angle * Math.PI / 180;
+                    f.u += Math.cos(rad) * f.speed * dt;
+                    f.v += Math.sin(rad) * f.speed * dt;
+                    if (f.u > 1.12) f.u = -0.12;
+                    if (f.v > 1.12) f.v = -0.12;
+
+                    var fx = f.u * sw;
+                    var fy = f.v * sh;
+                    var sz = baseSize * f.scale;
+                    Draw.color(0, 0, 0, 0.34);
+                    Draw.rect(rSpore, fx - 12, fy - 14, sz, sz, f.angle - 90);
+                    Draw.color(Color.white);
+                    Draw.rect(rSpore, fx, fy, sz, sz, f.angle - 90);
+                }
+            }
+
+            // Subtle dark overlay so menu text stays crisp
+            Draw.color(0.06, 0.05, 0.10, 0.2);
+            Fill.rect(sw * 0.5, sh * 0.5, sw, sh);
+            Draw.reset();
+            Draw.proj(oldProj);
+        }
+    });
+
+    var field = Vars.ui.menufrag.getClass().getDeclaredField("renderer");
+    field.setAccessible(true);
+    field.set(Vars.ui.menufrag, customRenderer);
+    Log.info("[Endustry] Enabled custom Enderia screenshot menu background.");
+}
+
 Events.on(EventType.ClientLoadEvent, cons(function (e) {
     try {
         setupEndofluricPump();
@@ -362,6 +360,7 @@ Events.on(EventType.ClientLoadEvent, cons(function (e) {
         setupCytrophillionTurret();
         setupAmberWalls();
         applyCustomIcons();
+        setupEnderiaMenu();
     } catch (err) {
         Log.err("[Endustry] Failed to setup custom blocks: " + err);
     }

@@ -16,5 +16,6 @@ category: effect
 research: {
   root: true
   name: "core-end"
+  planet: "enderia"
 }
 alwaysUnlocked: true

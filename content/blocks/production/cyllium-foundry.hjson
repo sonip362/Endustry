@@ -39,4 +39,4 @@ requirements: [
   cyllium-ore/40
 ]
 category: crafting
-alwaysUnlocked: true
+research: endryogenic-synthesiser
