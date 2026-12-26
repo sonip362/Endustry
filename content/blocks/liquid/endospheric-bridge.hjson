@@ -2,6 +2,7 @@ type: LiquidBridge
 name: "Endospheric Bridge"
 description: "Transports liquids over terrain or other blocks across short gaps."
 health: 75
+hasPower: false
 range: 4
 liquidCapacity: 12
 fadeIn: false

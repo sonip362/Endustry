@@ -2,6 +2,7 @@ type: BufferedItemBridge
 name: "Enduct Bridge"
 description: "Transports items over terrain, liquids, or other blocks across short gaps."
 health: 75
+hasPower: false
 range: 4
 speed: 74
 bufferCapacity: 14
