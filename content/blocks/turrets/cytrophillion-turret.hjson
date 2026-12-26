@@ -115,4 +115,12 @@ requirements: [
   end-shard/60
 ]
 category: turret
-research: endospectrum
+research: {
+  parent: endospectrum
+  requirements: [
+    endore/300
+    end-shard/120
+    cyllium-ore/160
+    cyllium-shard/80
+  ]
+}

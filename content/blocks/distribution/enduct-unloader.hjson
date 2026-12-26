@@ -8,4 +8,10 @@ requirements: [
   cyllium-ore/10
 ]
 category: effect
-research: amber-vault
+research: {
+  parent: amber-vault
+  requirements: [
+    endore/60
+    cyllium-ore/35
+  ]
+}

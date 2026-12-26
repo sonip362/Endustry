@@ -26,4 +26,10 @@ requirements: [
   amberite/12
 ]
 category: power
-research: end-node
+research: {
+  parent: end-node
+  requirements: [
+    endore/40
+    amberite/35
+  ]
+}

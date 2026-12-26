@@ -6,4 +6,9 @@ requirements: [
   endore/2
 ]
 category: distribution
-research: enduct-sorter
+research: {
+  parent: enduct-sorter
+  requirements: [
+    endore/15
+  ]
+}

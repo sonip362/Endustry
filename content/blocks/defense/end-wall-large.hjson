@@ -7,4 +7,9 @@ requirements: [
   endore/24
 ]
 category: defense
-research: end-wall
+research: {
+  parent: end-wall
+  requirements: [
+    endore/80
+  ]
+}

@@ -11,4 +11,9 @@ requirements: [
   endore/6
 ]
 category: liquid
-research: endospheric-tube
+research: {
+  parent: endospheric-tube
+  requirements: [
+    endore/25
+  ]
+}

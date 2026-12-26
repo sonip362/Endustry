@@ -12,4 +12,9 @@ requirements: [
   amberite/6
 ]
 category: defense
-research: end-wall
+research: {
+  parent: end-wall
+  requirements: [
+    amberite/25
+  ]
+}

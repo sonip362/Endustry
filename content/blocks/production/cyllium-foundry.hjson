@@ -39,4 +39,11 @@ requirements: [
   cyllium-ore/40
 ]
 category: crafting
-research: endryogenic-synthesiser
+research: {
+  parent: endryogenic-synthesiser
+  requirements: [
+    endore/180
+    end-shard/60
+    cyllium-ore/80
+  ]
+}

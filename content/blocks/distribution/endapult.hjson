@@ -1,0 +1,32 @@
+type: MassDriver
+name: "Endapult"
+description: "Compact early-game island-to-island launcher. Slides its twin rail barrels forward to launch and catch item bursts across void gaps."
+size: 2
+health: 180
+itemCapacity: 40
+minDistribute: 10
+range: 220
+rotateSpeed: 0.25
+reload: 100
+knockback: 2
+bulletSpeed: 5.5
+bulletLifetime: 200
+translation: 6
+hasPower: true
+hasItems: true
+outlineIcon: false
+consumes: {
+  power: 0.6
+}
+requirements: [
+  endore/35
+  end-shard/20
+]
+category: distribution
+research: {
+  parent: enduct-bridge
+  requirements: [
+    endore/120
+    end-shard/40
+  ]
+}

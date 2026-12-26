@@ -22,4 +22,10 @@ requirements: [
   cyllium-shard/25
 ]
 category: production
-research: endothermic-drill
+research: {
+  parent: endothermic-drill
+  requirements: [
+    cyllium-ore/120
+    cyllium-shard/45
+  ]
+}

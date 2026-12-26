@@ -13,4 +13,11 @@ requirements: [
   cyllium-ore/4
 ]
 category: power
-research: end-node
+research: {
+  parent: end-node
+  requirements: [
+    endore/50
+    amberite/30
+    cyllium-ore/20
+  ]
+}

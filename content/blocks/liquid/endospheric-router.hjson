@@ -8,4 +8,9 @@ requirements: [
   endore/3
 ]
 category: liquid
-research: endospheric-tube
+research: {
+  parent: endospheric-tube
+  requirements: [
+    endore/15
+  ]
+}

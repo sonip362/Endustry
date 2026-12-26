@@ -108,4 +108,10 @@ requirements: [
   end-shard/25
 ]
 category: turret
-research: core-end
+research: {
+  parent: core-end
+  requirements: [
+    endore/160
+    end-shard/45
+  ]
+}

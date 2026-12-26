@@ -10,4 +10,10 @@ requirements: [
   end-shard/10
 ]
 category: liquid
-research: endospheric-router
+research: {
+  parent: endospheric-router
+  requirements: [
+    endore/100
+    end-shard/25
+  ]
+}

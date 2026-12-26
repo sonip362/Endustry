@@ -8,4 +8,9 @@ requirements: [
   endore/2
 ]
 category: distribution
-research: enduct-conveyor
+research: {
+  parent: enduct-conveyor
+  requirements: [
+    endore/10
+  ]
+}

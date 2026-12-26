@@ -8,4 +8,9 @@ requirements: [
   endore/6
 ]
 category: distribution
-research: enduct-router
+research: {
+  parent: enduct-router
+  requirements: [
+    endore/30
+  ]
+}

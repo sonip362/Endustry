@@ -12,4 +12,9 @@ requirements: [
   endore/25
 ]
 category: liquid
-research: core-end
+research: {
+  parent: core-end
+  requirements: [
+    endore/80
+  ]
+}

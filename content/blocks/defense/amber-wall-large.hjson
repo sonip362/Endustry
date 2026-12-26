@@ -12,4 +12,9 @@ requirements: [
   amberite/24
 ]
 category: defense
-research: amber-wall
+research: {
+  parent: amber-wall
+  requirements: [
+    amberite/80
+  ]
+}

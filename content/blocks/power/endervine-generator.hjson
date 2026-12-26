@@ -41,4 +41,9 @@ requirements: [
   endore/35
 ]
 category: power
-research: core-end
+research: {
+  parent: core-end
+  requirements: [
+    endore/100
+  ]
+}
