@@ -504,66 +504,50 @@ function setupEnderiaMenu() {
     if (Vars.ui == null || Vars.ui.menufrag == null) return;
 
     var MenuRenderer = Packages.mindustry.graphics.MenuRenderer;
-    var bg = Core.atlas.find("endustry-menu-bg");
-    var rSpore = Core.atlas.find("endustry-endreospore");
 
-    var flyers = [];
-    for (var i = 0; i < 6; i++) {
-        flyers.push({
+    // Two-layer starry End void backdrop
+    var stars = [];
+    for (var si = 0; si < 160; si++) {
+        var cPick = Math.random();
+        var tint = cPick < 0.25 ? "a66be3" : (cPick < 0.45 ? "81cbb9" : "e8e4ff");
+        stars.push({
             u: Math.random(),
             v: Math.random(),
-            speed: 0.14 + Math.random() * 0.08,
-            angle: 18 + Math.random() * 24,
-            scale: 0.9 + Math.random() * 0.35
+            sz: 1.0 + Math.random() * 2.5,
+            phase: Math.random() * Math.PI * 2,
+            speed: 1.0 + Math.random() * 2.2,
+            drift: 0.004 + Math.random() * 0.01,
+            color: Color.valueOf(tint)
         });
     }
+
+    var voidBg = Color.valueOf("110d1a");
 
     var customRenderer = extend(MenuRenderer, {
         render: function () {
             var sw = Core.graphics.getWidth();
             var sh = Core.graphics.getHeight();
+            var dt = Math.min(Core.graphics.getDeltaTime(), 0.05);
+            var t = Time.time * 0.02;
 
             Draw.reset();
             var oldProj = new Packages.arc.math.Mat(Draw.proj());
             Draw.proj().setOrtho(0, 0, sw, sh);
 
-            Draw.color(Color.valueOf("14121d"));
+            // 1. Deep void space
+            Draw.color(voidBg);
             Fill.rect(sw * 0.5, sh * 0.5, sw, sh);
-            Draw.color(Color.white);
 
-            // Cover-fit screenshot to fill any screen aspect ratio
-            if (bg != null && bg.found()) {
-                var bw = bg.width;
-                var bh = bg.height;
-                var scale = Math.max(sw / bw, sh / bh);
-                Draw.rect(bg, sw * 0.5, sh * 0.5, bw * scale, bh * scale);
+            // 2. Twinkling drifting stars
+            for (var s = 0; s < stars.length; s++) {
+                var st = stars[s];
+                st.u += st.drift * dt;
+                if (st.u > 1.02) st.u = -0.02;
+                var tw = 0.2 + 0.7 * (0.5 + 0.5 * Math.sin(t * st.speed + st.phase));
+                Draw.color(st.color, tw);
+                Fill.rect(st.u * sw, st.v * sh, st.sz, st.sz);
             }
 
-            // Fast Endreospore flyers with soft shadows
-            if (rSpore != null && rSpore.found()) {
-                var dt = Math.min(Core.graphics.getDeltaTime(), 0.05);
-                var baseSize = Math.max(sw, sh) * 0.042;
-                for (var j = 0; j < flyers.length; j++) {
-                    var f = flyers[j];
-                    var rad = f.angle * Math.PI / 180;
-                    f.u += Math.cos(rad) * f.speed * dt;
-                    f.v += Math.sin(rad) * f.speed * dt;
-                    if (f.u > 1.12) f.u = -0.12;
-                    if (f.v > 1.12) f.v = -0.12;
-
-                    var fx = f.u * sw;
-                    var fy = f.v * sh;
-                    var sz = baseSize * f.scale;
-                    Draw.color(0, 0, 0, 0.34);
-                    Draw.rect(rSpore, fx - 12, fy - 14, sz, sz, f.angle - 90);
-                    Draw.color(Color.white);
-                    Draw.rect(rSpore, fx, fy, sz, sz, f.angle - 90);
-                }
-            }
-
-            // Subtle dark overlay so menu text stays crisp
-            Draw.color(0.06, 0.05, 0.10, 0.2);
-            Fill.rect(sw * 0.5, sh * 0.5, sw, sh);
             Draw.reset();
             Draw.proj(oldProj);
         }
@@ -572,7 +556,7 @@ function setupEnderiaMenu() {
     var field = Vars.ui.menufrag.getClass().getDeclaredField("renderer");
     field.setAccessible(true);
     field.set(Vars.ui.menufrag, customRenderer);
-    Log.info("[Endustry] Enabled custom Enderia screenshot menu background.");
+    Log.info("[Endustry] Enabled starry void space menu background.");
 }
 
 Events.on(EventType.ClientLoadEvent, cons(function (e) {
