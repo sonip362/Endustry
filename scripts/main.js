@@ -73,12 +73,15 @@ function setupEnderiaMusic() {
     var mFlurin = loadModMusic("enderia-endoflurin");
     var mInd = loadModMusic("enderia-industrial");
 
+    var origMenu = Musics.menu;
+    var origLaunch = Musics.launch;
     if (mMenu != null) {
         customMenuMusic = mMenu;
         customMenuMusic.setLooping(true);
-        Musics.menu = mMenu;
         try {
             snd.stop();
+            if (origMenu != null && origMenu.isPlaying()) origMenu.stop();
+            if (origLaunch != null && origLaunch.isPlaying()) origLaunch.stop();
         } catch (err) { }
     }
 
@@ -91,12 +94,20 @@ function setupEnderiaMusic() {
     if (mFlurin != null) enderiaDarkMusic.add(mFlurin);
     if (mInd != null) enderiaDarkMusic.add(mInd);
 
-    // Explicitly drive title screen menu music (respecting Music Volume).
+    // Keep menu music exclusively under our control so entering the campaign planet menu
+    // continues seamlessly from the exact playback position without restarting or fading.
     Events.run(Packages.mindustry.game.EventType.Trigger.update, run(function () {
         if (Vars.state == null || customMenuMusic == null) return;
         try {
             var vol = Core.settings.getInt("musicvol", 100) / 100.0;
-            if (Vars.state.isMenu()) {
+            var inPlanetMenu = (Vars.ui != null && Vars.ui.planet != null && Vars.ui.planet.isShown());
+            if (Vars.state.isMenu() || inPlanetMenu) {
+                if (origMenu != null && origMenu !== customMenuMusic && origMenu.isPlaying()) {
+                    origMenu.stop();
+                }
+                if (origLaunch != null && origLaunch !== customMenuMusic && origLaunch.isPlaying()) {
+                    origLaunch.stop();
+                }
                 if (vol <= 0.001) {
                     if (customMenuMusic.isPlaying()) customMenuMusic.pause();
                 } else {
