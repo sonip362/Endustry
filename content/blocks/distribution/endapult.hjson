@@ -26,7 +26,7 @@ category: distribution
 research: {
   parent: enduct-bridge
   requirements: [
-    endore/120
-    end-shard/40
+    endore/360
+    end-shard/120
   ]
 }

@@ -11,6 +11,6 @@ category: liquid
 research: {
   parent: endospheric-tube
   requirements: [
-    endore/15
+    endore/45
   ]
 }

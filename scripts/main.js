@@ -8,14 +8,9 @@ function getBlock(name) {
 
 var vanillaAmbientMusic = null;
 var vanillaDarkMusic = null;
-var vanillaBossMusic = null;
 var enderiaAmbientMusic = null;
 var enderiaDarkMusic = null;
-var enderiaBossMusic = null;
 var customMenuMusic = null;
-var customBossMusic = null;
-var _bossMusicActive = false;
-var _bossFade = 0.0;
 
 function loadModMusic(name) {
     try {
@@ -55,15 +50,11 @@ function applyEnderiaMusicState(useEnderia) {
         ? enderiaAmbientMusic : vanillaAmbientMusic;
     var targetDark = useEnderia && enderiaDarkMusic != null && enderiaDarkMusic.size > 0
         ? enderiaDarkMusic : vanillaDarkMusic;
-    var targetBoss = useEnderia && enderiaBossMusic != null && enderiaBossMusic.size > 0
-        ? enderiaBossMusic : vanillaBossMusic;
 
     snd.ambientMusic.clear();
     snd.ambientMusic.addAll(targetAmbient);
     snd.darkMusic.clear();
     snd.darkMusic.addAll(targetDark);
-    snd.bossMusic.clear();
-    snd.bossMusic.addAll(targetBoss);
 }
 
 function setupEnderiaMusic() {
@@ -76,14 +67,11 @@ function setupEnderiaMusic() {
     vanillaAmbientMusic.addAll(snd.ambientMusic);
     vanillaDarkMusic = new Seq();
     vanillaDarkMusic.addAll(snd.darkMusic);
-    vanillaBossMusic = new Seq();
-    vanillaBossMusic.addAll(snd.bossMusic);
 
     var mMenu = loadModMusic("endustry-menu");
     var mPale = loadModMusic("enderia-pale");
     var mFlurin = loadModMusic("enderia-endoflurin");
     var mInd = loadModMusic("enderia-industrial");
-    var mBoss = loadModMusic("enderia-boss");
 
     if (mMenu != null) {
         customMenuMusic = mMenu;
@@ -103,94 +91,23 @@ function setupEnderiaMusic() {
     if (mFlurin != null) enderiaDarkMusic.add(mFlurin);
     if (mInd != null) enderiaDarkMusic.add(mInd);
 
-    enderiaBossMusic = new Seq();
-    if (mBoss != null) {
-        customBossMusic = mBoss;
-        customBossMusic.setLooping(true);
-        enderiaBossMusic.add(mBoss);
-    }
-
-    // Explicitly drive menu music and Enderia boss/guardian music (respecting Music Volume).
+    // Explicitly drive title screen menu music (respecting Music Volume).
     Events.run(Packages.mindustry.game.EventType.Trigger.update, run(function () {
-        if (Vars.state == null) return;
+        if (Vars.state == null || customMenuMusic == null) return;
         try {
             var vol = Core.settings.getInt("musicvol", 100) / 100.0;
-
-            // 1. Title screen menu music
-            if (customMenuMusic != null) {
-                if (Vars.state.isMenu()) {
-                    if (vol <= 0.001) {
-                        if (customMenuMusic.isPlaying()) customMenuMusic.pause();
-                    } else {
-                        customMenuMusic.setVolume(vol);
-                        if (!customMenuMusic.isPlaying()) {
-                            customMenuMusic.setLooping(true);
-                            customMenuMusic.play();
-                        }
-                    }
-                } else if (customMenuMusic.isPlaying()) {
-                    customMenuMusic.stop();
-                }
-            }
-
-            // 2. Enderia boss / guardian wave music
-            if (customBossMusic != null) {
-                var wantBoss = false;
-                if (Vars.state.isPlaying() && isEnderiaSector()) {
-                    var bossUnit = null;
-                    try {
-                        bossUnit = Vars.state.boss();
-                    } catch (eBoss) { }
-                    if (bossUnit != null && !bossUnit.dead) {
-                        wantBoss = true;
-                    } else {
-                        var StatusEffects = Packages.mindustry.content.StatusEffects;
-                        Groups.unit.each(cons(function (u) {
-                            if (!wantBoss && u != null && !u.dead && u.team != Vars.player.team &&
-                                ((typeof u.isBoss === "function" && u.isBoss()) || u.hasEffect(StatusEffects.boss))) {
-                                wantBoss = true;
-                            }
-                        }));
+            if (Vars.state.isMenu()) {
+                if (vol <= 0.001) {
+                    if (customMenuMusic.isPlaying()) customMenuMusic.pause();
+                } else {
+                    customMenuMusic.setVolume(vol);
+                    if (!customMenuMusic.isPlaying()) {
+                        customMenuMusic.setLooping(true);
+                        customMenuMusic.play();
                     }
                 }
-
-                var dt = Math.min(Core.graphics.getDeltaTime(), 0.05);
-                var fadeStep = dt / 2.0; // 2-second fade in / fade out
-
-                if (wantBoss) {
-                    if (!_bossMusicActive) {
-                        _bossMusicActive = true;
-                        try {
-                            Vars.control.sound.stop();
-                        } catch (eStop) { }
-                    }
-                    // Ensure ambient/dark tracks never overlap the active boss theme
-                    if (enderiaAmbientMusic != null) {
-                        for (var ai = 0; ai < enderiaAmbientMusic.size; ai++) {
-                            var am = enderiaAmbientMusic.get(ai);
-                            if (am != null && am.isPlaying()) am.stop();
-                        }
-                    }
-                    _bossFade = Math.min(1.0, _bossFade + fadeStep);
-                    if (vol <= 0.001) {
-                        if (customBossMusic.isPlaying()) customBossMusic.pause();
-                    } else {
-                        customBossMusic.setVolume(vol * _bossFade);
-                        if (!customBossMusic.isPlaying()) {
-                            customBossMusic.setLooping(true);
-                            customBossMusic.play();
-                        }
-                    }
-                } else if (_bossFade > 0.0 || _bossMusicActive || customBossMusic.isPlaying()) {
-                    _bossFade = Math.max(0.0, _bossFade - fadeStep);
-                    if (_bossFade <= 0.001 || vol <= 0.001) {
-                        _bossFade = 0.0;
-                        _bossMusicActive = false;
-                        if (customBossMusic.isPlaying()) customBossMusic.stop();
-                    } else {
-                        customBossMusic.setVolume(vol * _bossFade);
-                    }
-                }
+            } else if (customMenuMusic.isPlaying()) {
+                customMenuMusic.stop();
             }
         } catch (err) { }
     }));

@@ -42,8 +42,8 @@ category: crafting
 research: {
   parent: endryogenic-synthesiser
   requirements: [
-    endore/180
-    end-shard/60
-    cyllium-ore/80
+    endore/540
+    end-shard/180
+    cyllium-ore/240
   ]
 }

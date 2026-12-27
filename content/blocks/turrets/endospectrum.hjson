@@ -111,7 +111,7 @@ category: turret
 research: {
   parent: core-end
   requirements: [
-    endore/160
-    end-shard/45
+    endore/480
+    end-shard/135
   ]
 }

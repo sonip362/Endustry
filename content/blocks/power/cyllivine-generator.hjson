@@ -36,9 +36,9 @@ category: power
 research: {
   parent: endervine-generator
   requirements: [
-    endore/350
-    end-shard/140
-    cyllium-ore/180
-    cyllium-shard/70
+    endore/1050
+    end-shard/420
+    cyllium-ore/540
+    cyllium-shard/210
   ]
 }

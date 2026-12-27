@@ -15,6 +15,6 @@ category: defense
 research: {
   parent: end-wall
   requirements: [
-    amberite/25
+    amberite/75
   ]
 }

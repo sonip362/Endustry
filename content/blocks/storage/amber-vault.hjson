@@ -13,8 +13,8 @@ category: effect
 research: {
   parent: core-end
   requirements: [
-    endore/120
-    amberite/60
-    cyllium-ore/40
+    endore/360
+    amberite/180
+    cyllium-ore/120
   ]
 }

@@ -16,8 +16,8 @@ category: power
 research: {
   parent: end-node
   requirements: [
-    endore/50
-    amberite/30
-    cyllium-ore/20
+    endore/150
+    amberite/90
+    cyllium-ore/60
   ]
 }

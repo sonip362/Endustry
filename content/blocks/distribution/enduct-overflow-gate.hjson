@@ -9,6 +9,6 @@ category: distribution
 research: {
   parent: enduct-sorter
   requirements: [
-    endore/15
+    endore/45
   ]
 }

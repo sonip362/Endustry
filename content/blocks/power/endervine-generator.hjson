@@ -44,6 +44,6 @@ category: power
 research: {
   parent: core-end
   requirements: [
-    endore/100
+    endore/300
   ]
 }

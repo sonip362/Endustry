@@ -13,7 +13,7 @@ category: liquid
 research: {
   parent: endospheric-router
   requirements: [
-    endore/100
-    end-shard/25
+    endore/300
+    end-shard/75
   ]
 }

@@ -25,7 +25,7 @@ category: production
 research: {
   parent: endothermic-drill
   requirements: [
-    cyllium-ore/120
-    cyllium-shard/45
+    cyllium-ore/360
+    cyllium-shard/135
   ]
 }

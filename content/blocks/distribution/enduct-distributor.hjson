@@ -11,6 +11,6 @@ category: distribution
 research: {
   parent: enduct-router
   requirements: [
-    endore/30
+    endore/90
   ]
 }

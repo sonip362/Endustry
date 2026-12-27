@@ -37,6 +37,6 @@ category: crafting
 research: {
   parent: core-end
   requirements: [
-    endore/120
+    endore/360
   ]
 }

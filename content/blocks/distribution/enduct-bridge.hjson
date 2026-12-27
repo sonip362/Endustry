@@ -15,6 +15,6 @@ category: distribution
 research: {
   parent: enduct-conveyor
   requirements: [
-    endore/25
+    endore/75
   ]
 }

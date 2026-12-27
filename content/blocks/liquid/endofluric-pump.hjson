@@ -15,6 +15,6 @@ category: liquid
 research: {
   parent: core-end
   requirements: [
-    endore/80
+    endore/240
   ]
 }

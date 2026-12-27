@@ -10,7 +10,7 @@ Endustry brings Minecraft's End dimension into Mindustry with natural Endore, Cy
 ## Implemented Content
 
 ### Planet & Sectors
-- **Enderia** (`enderia`) — Void-lit End planet with custom `itemWhitelist` and full **Core: End** tech tree.
+- **Enderia** (`enderia`) — Void-lit End planet with custom `itemWhitelist` and a rebalanced **Core: End** tech tree (explicit research costs across all blocks).
 - **Pale Thresholds** (`pale-thresholds`, Sector 0) — Starter landing sector with fog of war enabled.
 
 ### Core, Storage & Units
@@ -38,6 +38,7 @@ Endustry brings Minecraft's End dimension into Mindustry with natural Endore, Cy
 
 ### Logistics
 - **Enduct Suite**: `Conveyor`, `Router`, `Distributor`, `Junction`, `Bridge`, `Unloader`, `Sorter`, `Overflow Gate`.
+- **Endapult** (`endapult`) — Compact `2×2` early-game island-to-island `MassDriver` with Salvo-style bending side rails and barrel recoil animation for launching and catching items.
 - **Endospheric Suite**: `Tube`, `Router`, `Tank`, `Junction`, `Bridge`.
 
 ### Defense
@@ -45,8 +46,10 @@ Endustry brings Minecraft's End dimension into Mindustry with natural Endore, Cy
 - **Cytrophillion Turret** (`cytrophillion-turret`) — `3×3` heavy cannon (`Cyllium Ore`, `Cyllium Shard`, `Amberite`) with Endoflurin, charge/cooldown, and heat indicators.
 - **Walls**: `End Wall` (`1×1` & `2×2`) and `Amber Wall` (`1×1` & `2×2` — insulated, absorbs lasers, deflects bullets with burning effect).
 
-### Home Screen
-- Custom **Endustry** voxel logo and **Pale Thresholds** menu background with fast animated **Endreospore** flyers.
+### Home Screen & Audio
+- Updated **Endustry** mod icon (`icon.png`), custom voxel logo, and **Pale Thresholds** menu background with fast animated **Endreospore** flyers.
+- Custom background music for the title screen (`endustry-menu.ogg`) and **Enderia** campaign ambient/dark rotation (`enderia-pale.ogg`, `enderia-endoflurin.ogg`, `enderia-industrial.ogg`).
+  > *Disclosure: Background music tracks were AI-generated using Google Flow Music / Lyria.*
 
 ## Installation
 1. Download `Endustry.zip` from [Releases](https://github.com/sonip362/Endustry/releases).

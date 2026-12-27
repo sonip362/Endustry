@@ -11,7 +11,7 @@ category: effect
 research: {
   parent: amber-vault
   requirements: [
-    endore/60
-    cyllium-ore/35
+    endore/180
+    cyllium-ore/105
   ]
 }

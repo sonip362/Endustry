@@ -15,6 +15,6 @@ category: defense
 research: {
   parent: amber-wall
   requirements: [
-    amberite/80
+    amberite/240
   ]
 }
