@@ -1,0 +1,41 @@
+type: UnitFactory
+name: "Endermite Factorizer"
+description: "A 3x3 End-forged aerial fabricator. Uses power and Endoflurin to assemble flying Endermite units. Builds 35% faster when placed on Ender Slate."
+size: 3
+health: 520
+hasPower: true
+hasItems: true
+hasLiquids: true
+liquidCapacity: 30
+itemCapacity: 100
+ambientSound: loopBuild
+ambientSoundVolume: 0.06
+consumes: {
+  power: 2.0
+  liquid: endoflurin/0.15
+}
+plans: [
+  {
+    unit: endo
+    time: 1080
+    requirements: [
+      endore/50
+      end-shard/20
+      cyllium-ore/15
+    ]
+  }
+]
+requirements: [
+  endore/500
+  end-shard/125
+  cyllium-ore/200
+]
+category: units
+research: {
+  parent: cyllium-foundry
+  requirements: [
+    endore/450
+    end-shard/150
+    cyllium-ore/180
+  ]
+}

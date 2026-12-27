@@ -183,7 +183,7 @@ function setupEndervineGenerator() {
 }
 
 function applyCustomIcons() {
-    var iconBlocks = ["endofluric-pump", "endospectrum", "cyllium-foundry", "ambryonic-drill", "cytrophillion-turret", "endapult"];
+    var iconBlocks = ["endofluric-pump", "endospectrum", "cyllium-foundry", "ambryonic-drill", "cytrophillion-turret", "endapult", "endermite-factorizer"];
     for (var i = 0; i < iconBlocks.length; i++) {
         var b = getBlock(iconBlocks[i]);
         var full = Core.atlas.find("endustry-" + iconBlocks[i] + "-full");
@@ -458,6 +458,58 @@ function setupEndapult() {
     });
 }
 
+function setupEndermiteFactorizer() {
+    var factory = getBlock("endermite-factorizer");
+    if (factory == null) return;
+
+    var outReg = Core.atlas.find("endustry-endermite-factorizer-out");
+    if (outReg != null && outReg.found()) {
+        factory.outRegion = outReg;
+    }
+
+    var UnitFactoryBuild = Packages.mindustry.world.blocks.units.UnitFactory.UnitFactoryBuild;
+    factory.buildType = prov(function () {
+        return extend(UnitFactoryBuild, factory, {
+            _slateFrac: -1,
+            _computeSlateFrac: function () {
+                if (this.tile == null) return 0;
+                var tx = this.tile.x;
+                var ty = this.tile.y;
+                var slate = 0;
+                for (var dx = -1; dx <= 1; dx++) {
+                    for (var dy = -1; dy <= 1; dy++) {
+                        var t = Vars.world.tile(tx + dx, ty + dy);
+                        if (t != null && t.floor() != null && ("" + t.floor().name) === "endustry-ender-slate") {
+                            slate++;
+                        }
+                    }
+                }
+                return slate / 9.0;
+            },
+            updateTile: function () {
+                if (this._slateFrac < 0) {
+                    this._slateFrac = this._computeSlateFrac();
+                }
+                var prev = this.progress;
+                this.super$updateTile();
+                var delta = this.progress - prev;
+                if (delta > 0 && this._slateFrac > 0) {
+                    this.progress += delta * 0.35 * this._slateFrac;
+                }
+            },
+            draw: function () {
+                this.super$draw();
+                var top = Core.atlas.find("endustry-endermite-factorizer-top");
+                if (top != null && top.found()) {
+                    Draw.z(Layer.blockOver);
+                    Draw.rect(top, this.x, this.y);
+                    Draw.reset();
+                }
+            }
+        });
+    });
+}
+
 function setupAmberWalls() {
     var WallBuild = Packages.mindustry.world.blocks.defense.Wall.WallBuild;
     var BasicBulletType = Packages.mindustry.entities.bullet.BasicBulletType;
@@ -568,6 +620,7 @@ Events.on(EventType.ClientLoadEvent, cons(function (e) {
         setupCyllivineGenerator();
         setupCytrophillionTurret();
         setupEndapult();
+        setupEndermiteFactorizer();
         setupAmberWalls();
         applyCustomIcons();
         setupEnderiaMenu();
