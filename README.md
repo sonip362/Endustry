@@ -11,7 +11,7 @@ Endustry brings Minecraft's End dimension into Mindustry with natural Endore, Cy
 
 ### Planet & Sectors
 - **Enderia** (`enderia`) — Void-lit End planet with custom `itemWhitelist` and a rebalanced **Core: End** tech tree (explicit research costs across all blocks).
-- **Pale Thresholds** (`pale-thresholds`, Sector 0) — Starter landing sector with fog of war enabled.
+- **Pale Thresholds** (`pale-thresholds`, Sector 0) — Starter landing sector with fog of war enabled and a guided **first-time tutorial** (keeps the wave timer hidden/paused until you build 6 End Walls).
 
 ### Core, Storage & Units
 - **Core: End** (`core-end`) — `3×3` starter command core with pulsing void glow.
@@ -56,5 +56,6 @@ Endustry brings Minecraft's End dimension into Mindustry with natural Endore, Cy
 1. Download `Endustry.zip` from [Releases](https://github.com/sonip362/Endustry/releases).
 2. Place it in your Mindustry `mods/` directory (`%APPDATA%\Mindustry\mods\`), or import it via **Mods → Import Mod** in-game.
 
-## Contributing
-See [CONTRIBUTING.md](CONTRIBUTING.md) and our LibreSprite palette at [docs/endustry-palette.gpl](docs/endustry-palette.gpl).
+## Contributing & Security
+- See [CONTRIBUTING.md](CONTRIBUTING.md) and our LibreSprite palette at [docs/endustry-palette.gpl](docs/endustry-palette.gpl).
+- To report a security issue, see [SECURITY.md](SECURITY.md).
