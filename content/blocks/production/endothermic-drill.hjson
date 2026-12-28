@@ -26,5 +26,9 @@ requirements: [
   endore/20
 ]
 category: production
-research: core-end
-alwaysUnlocked: true
+research: {
+  parent: core-end
+  requirements: [
+    endore/20
+  ]
+}

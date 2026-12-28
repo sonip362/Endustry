@@ -1,0 +1,77 @@
+name: "Endermite"
+description: "Agile flying End-dimension skirmisher produced by the Endermite Factorizer. Fires alternating turquoise-violet bolts from twin flank blasters."
+type: flying
+flying: true
+drawCell: true
+outlineColor: "383844"
+outlineRadius: 0
+health: 190
+armor: 1
+speed: 2.9
+accel: 0.1
+drag: 0.05
+rotateSpeed: 11
+hitSize: 10
+engineOffset: 6.8
+engineSize: 2.2
+engineColor: "81cbb9"
+targetAir: true
+targetGround: true
+weapons: [
+  {
+    name: "endermite-weapon-l"
+    x: -3.25
+    y: -4.125
+    mirror: false
+    top: true
+    rotate: false
+    reload: 20
+    recoil: 1.5
+    shootY: 3.5
+    shootSound: shootAlpha
+    ejectEffect: none
+    bullet: {
+      type: BasicBulletType
+      speed: 5.5
+      damage: 16
+      lifetime: 34
+      width: 6.0
+      height: 8.5
+      frontColor: "fff4ee"
+      backColor: "edb8a3"
+      trailColor: "e5c2aa"
+      trailWidth: 1.5
+      trailLength: 5
+      hitEffect: hitLaser
+      despawnEffect: hitLaser
+    }
+  }
+  {
+    name: "endermite-weapon-r"
+    x: 3.25
+    y: -4.125
+    mirror: false
+    top: true
+    rotate: false
+    reload: 20
+    recoil: 1.5
+    shootY: 3.5
+    shootSound: shootAlpha
+    ejectEffect: none
+    bullet: {
+      type: BasicBulletType
+      speed: 5.5
+      damage: 16
+      lifetime: 34
+      width: 6.0
+      height: 8.5
+      frontColor: "fff4ee"
+      backColor: "edb8a3"
+      trailColor: "e5c2aa"
+      trailWidth: 1.5
+      trailLength: 5
+      hitEffect: hitLaser
+      despawnEffect: hitLaser
+    }
+  }
+]

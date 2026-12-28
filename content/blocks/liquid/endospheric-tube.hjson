@@ -12,5 +12,9 @@ junctionReplacement: endospheric-junction
 bridgeReplacement: endospheric-bridge
 
 category: liquid
-research: core-end
-alwaysUnlocked: true
+research: {
+  parent: core-end
+  requirements: [
+    endore/15
+  ]
+}

@@ -7,5 +7,9 @@ requirements: [
   endore/6
 ]
 category: defense
-research: core-end
-alwaysUnlocked: true
+research: {
+  parent: core-end
+  requirements: [
+    endore/15
+  ]
+}

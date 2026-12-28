@@ -16,7 +16,7 @@ consumes: {
 }
 plans: [
   {
-    unit: endo
+    unit: endermite
     time: 1080
     requirements: [
       endore/50

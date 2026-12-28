@@ -17,7 +17,8 @@ Endustry brings Minecraft's End dimension into Mindustry with natural Endore, Cy
 - **Core: End** (`core-end`) — `3×3` starter command core with pulsing void glow.
 - **Amber Vault** (`amber-vault`) — `2×2` armored Amberite storage vault.
 - **Endreospore** (`endreospore`) — Flying starter core builder/miner unit with turquoise mining beam, auto/manual dual blasters, and health-cell indicator.
-- **Endo** (`endo`) — Light flying skirmisher unit armed with twin turquoise blasters.
+- **Endermite Factorizer** (`endermite-factorizer`) — `3×3` aerial unit fabricator (`power` + `endoflurin`); builds **35% faster** on **Ender Slate**.
+- **Endermite** (`endermite`) — Flying ranged skirmisher armed with twin flank blasters.
 
 ### Resources & Environment
 - **Endore** (`endore` / `ore-endore`), **End Shard** (`end-shard`)
@@ -47,8 +48,8 @@ Endustry brings Minecraft's End dimension into Mindustry with natural Endore, Cy
 - **Walls**: `End Wall` (`1×1` & `2×2`) and `Amber Wall` (`1×1` & `2×2` — insulated, absorbs lasers, deflects bullets with burning effect).
 
 ### Home Screen & Audio
-- Updated **Endustry** mod icon (`icon.png`), custom voxel logo, and **Pale Thresholds** menu background with fast animated **Endreospore** flyers.
-- Custom background music for the title screen (`endustry-menu.ogg`) and **Enderia** campaign ambient/dark rotation (`enderia-pale.ogg`, `enderia-endoflurin.ogg`, `enderia-industrial.ogg`).
+- Updated **Endustry** mod icon (`icon.png`), custom voxel logo, and deep starry End void menu background.
+- Custom background music for the title screen & campaign planet select (`endustry-menu.ogg`) and **Enderia** campaign ambient/dark rotation (`enderia-pale.ogg`, `enderia-endoflurin.ogg`, `enderia-industrial.ogg`).
   > *Disclosure: Background music tracks were AI-generated using Google Flow Music / Lyria.*
 
 ## Installation
