@@ -43,8 +43,10 @@ Thank you for helping build **Endustry**! All contributions—new blocks, pixel-
   - Units = `48×48` or `64×64` px facing **UP** (north)
 - **Environment Tiles (IMPORTANT)**:
   - Ores, floors, boulders, and terrain walls **must** be placed in `sprites/blocks/environment/` (not `sprites/`) so Mindustry packs them onto the environment atlas page.
-- **Standard Sprites**:
-  - Items, liquids, units, and non-environment blocks go in `sprites/`.
+- **Standard Sprites (organized subfolders)**:
+  - `sprites/items/` — item and liquid icons
+  - `sprites/units/` — unit bodies, cells, weapons, and previews
+  - `sprites/blocks/<category>/` — `distribution`, `drills`, `environment`, `liquids`, `power`, `production`, `storage`, `turrets`, `units`, `walls`
 
 ---
 
@@ -60,8 +62,8 @@ Do **not** bundle `docs/`, `.github/`, `tools/`, `website/`, `reference_sprites/
 
 Looking for something to build? Here's what's still open:
 - **Resources & Crafting**: `Cyllium Token`, `Cyllium Synthesizer`, `Netrosphere`, `Neutronium`
-- **Campaign (Enderia)**: Remaining 7 sectors (`Endoflurin Basin`, `Ender Slate Outcrop`, `Cyllium Ridge`, `Amberite Crags`, `Violet Estuary`, `Chorus Fault`, `Obsidian Citadel`)
-- **Support Blocks**: Healing/mending block, force/overdrive projector, underflow gate, inverted sorter, Tier 2 core
+- **Campaign (Enderia)**: Remaining 6 sectors (`Endoflurin Basin`, `Ender Slate Outcrop`, `Amberite Crags`, `Violet Estuary`, `Chorus Fault`, `Obsidian Citadel`)
+- **Support Blocks**: Healing/mending block, force/overdrive projector, Tier 2 core
 
 ## Security
 

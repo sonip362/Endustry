@@ -10,9 +10,9 @@ Endustry brings Minecraft's End dimension into Mindustry with natural Endore, Cy
 ## Implemented Content
 
 ### Planet & Sectors
-- **Enderia** (`enderia`) — Void-lit End planet with custom `itemWhitelist` and a rebalanced **Core: End** tech tree (explicit research costs across all blocks).
+- **Enderia** (`enderia`) — Void-lit End planet with a rebalanced **Core: End** tech tree (explicit research costs across all blocks).
 - **Pale Thresholds** (`pale-thresholds`, Sector 0) — Starter landing sector with fog of war enabled and a guided **first-time tutorial** (keeps the wave timer hidden/paused until you build 6 End Walls).
-- **Cyllium Ridge** (`cyllium-ridge`, Sector 1) — Attack sector featuring Ender Slate ridges, Cyllium deposits, and an enemy base to destroy.
+- **Cyllium Ridge** (`cyllium-ridge`, Sector 1) — Attack sector featuring Ender Slate ridges, Cyllium deposits, an enemy base to destroy, and a guided tutorial for **Cyllium Shards** and the **Cyllivine Generator**.
 
 ### Core, Storage & Units
 - **Core: End** (`core-end`) — `3×3` starter command core with pulsing void glow.
@@ -29,7 +29,7 @@ Endustry brings Minecraft's End dimension into Mindustry with natural Endore, Cy
 - **Terrain Sets**: `End Stone` (`end-stone`, `end-stone-wall`, `end-boulder`) and `Ender Slate` (`ender-slate`, `ender-slate-wall`, `ender-boulder`).
 
 ### Production & Power
-- **Endothermic Drill** (`endothermic-drill`) — `2×2` rotary drill boosted by Endoflurin.
+- **Endothermic Drill** (`endothermic-drill`) — `2×2` rotary drill boosted by Endoflurin. On bare **Ender Slate**, slowly extracts **Endore** with a rare **8%** chance of **Cyllium Ore**.
 - **Ambryonic Drill** (`ambryonic-drill`) — `2×2` high-torque drill requiring `500/s` power and Endoflurin to mine Amberite.
 - **Endofluric Pump** (`endofluric-pump`) — `2×2` power-free rotary fluid pump.
 - **Endervine Generator** (`endervine-generator`) — `2×2` Endore generator (`2×` output with Endoflurin).
@@ -39,7 +39,7 @@ Endustry brings Minecraft's End dimension into Mindustry with natural Endore, Cy
 - **End Node** (`end-node`), **Large Amber Power Node** (`amber-power-node-large`), **Amber Battery** (`amber-battery`).
 
 ### Logistics
-- **Enduct Suite**: `Conveyor`, `Router`, `Distributor`, `Junction`, `Bridge`, `Unloader`, `Sorter`, `Overflow Gate`.
+- **Enduct Suite**: `Conveyor`, `Router`, `Distributor`, `Junction`, `Bridge`, `Unloader`, `Sorter`, `Inverted Sorter`, `Overflow Gate`, `Underflow Gate`.
 - **Endapult** (`endapult`) — Compact `2×2` early-game island-to-island `MassDriver` with Salvo-style bending side rails and barrel recoil animation for launching and catching items.
 - **Endospheric Suite**: `Tube`, `Router`, `Tank`, `Junction`, `Bridge`.
 
@@ -50,7 +50,7 @@ Endustry brings Minecraft's End dimension into Mindustry with natural Endore, Cy
 
 ### Home Screen & Audio
 - Updated **Endustry** mod icon (`icon.png`), custom voxel logo, and deep starry End void menu background.
-- Custom background music for the title screen & campaign planet select (`endustry-menu.ogg`) and **Enderia** campaign ambient/dark rotation (`enderia-pale.ogg`, `enderia-endoflurin.ogg`, `enderia-industrial.ogg`).
+- Custom background music for the title screen, campaign planet select, & map editor (`endustry-menu.ogg`) and **Enderia** campaign ambient/dark rotation (`enderia-pale.ogg`, `enderia-endoflurin.ogg`, `enderia-industrial.ogg`).
   > *Disclosure: Background music tracks were AI-generated using Google Flow Music / Lyria.*
 
 ## Installation
