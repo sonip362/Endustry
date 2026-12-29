@@ -1,0 +1,15 @@
+type: OverflowGate
+name: "Enduct Underflow Gate"
+description: "Routes items to the sides unless both sides are blocked, in which case it passes them straight ahead."
+invert: true
+health: 60
+requirements: [
+  endore/2
+]
+category: distribution
+research: {
+  parent: enduct-overflow-gate
+  requirements: [
+    endore/45
+  ]
+}

@@ -20,13 +20,6 @@ defaultCore: "core-end"
 unlockedOnLand: [
   "core-end"
 ]
-itemWhitelist: [
-  endore
-  end-shard
-  cyllium-ore
-  cyllium-shard
-  amberite
-]
 generator: SerpuloPlanetGenerator
 mesh: [
   {

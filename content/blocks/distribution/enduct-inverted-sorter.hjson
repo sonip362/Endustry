@@ -1,0 +1,15 @@
+type: Sorter
+name: "Enduct Inverted Sorter"
+description: "Routes the selected item to the sides and passes all other items straight ahead."
+invert: true
+health: 60
+requirements: [
+  endore/2
+]
+category: distribution
+research: {
+  parent: enduct-sorter
+  requirements: [
+    endore/45
+  ]
+}
