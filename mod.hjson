@@ -2,7 +2,7 @@ name: "endustry"
 displayName: "[#b86bff]Endustry[]"
 author: "sonip362"
 description: '''
-Endustry brings Minecraft's End dimension into Mindustry with natural Endore and Cyllium ores, Endoflurin pools, custom logistics, turrets, generators, and the playable Endreospore core unit.
+Endustry brings Minecraft's End dimension into Mindustry with Planet Enderia, Endore/Cyllium/Amberite ores, Endoflurin pools, Endapult island launchers, flying Endermites, turrets, reactors, and custom background music.
 '''
 version: "0.1.4"
 minGameVersion: "136"

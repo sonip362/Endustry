@@ -2,8 +2,15 @@
   <img src="sprites-override/ui/logo.png" alt="Endustry Logo" width="520" />
 </p>
 
+<p align="center">
+  <a href="https://github.com/sonip362/Endustry/releases/latest"><img src="https://img.shields.io/github/v/release/sonip362/Endustry?color=81cbb9&label=Release" alt="Latest Release" /></a>
+  <a href="https://github.com/sonip362/Endustry/releases"><img src="https://img.shields.io/github/downloads/sonip362/Endustry/total?color=a66be3&label=Downloads" alt="Downloads" /></a>
+  <a href="https://github.com/sonip362/Endustry/stargazers"><img src="https://img.shields.io/github/stars/sonip362/Endustry?color=ffd711&label=Stars" alt="GitHub Stars" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/sonip362/Endustry?color=4dbba4" alt="License" /></a>
+</p>
+
 # Endustry
-Endustry brings Minecraft's End dimension into Mindustry with natural Endore, Cyllium, and Amberite ores, Endoflurin pools, custom logistics, turrets, generators, planet **Enderia**, and the playable Endreospore core unit.
+Endustry brings Minecraft's End dimension into Mindustry with **Planet Enderia**, natural Endore, Cyllium, and Amberite ores, Endoflurin pools, **Endapult** island launchers, flying **Endermites**, custom turrets, reactors, and original-style background music.
 
 ![Endustry In-Game Preview](docs/preview.webp)
 
