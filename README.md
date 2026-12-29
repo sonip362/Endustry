@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="sprites-override/ui/logo.png" alt="Endustry Logo" width="520" />
+  <img src="docs/social-preview.png" alt="Endustry Banner" width="760" />
 </p>
 
 <p align="center">
