@@ -17,6 +17,14 @@ engineSize: 2.2
 engineColor: "81cbb9"
 targetAir: true
 targetGround: true
+research: {
+  parent: endermite-factorizer
+  requirements: [
+    endore/200
+    end-shard/80
+    cyllium-ore/60
+  ]
+}
 weapons: [
   {
     name: "endermite-weapon-l"
