@@ -12,6 +12,7 @@ Endustry brings Minecraft's End dimension into Mindustry with natural Endore, Cy
 ### Planet & Sectors
 - **Enderia** (`enderia`) — Void-lit End planet with custom `itemWhitelist` and a rebalanced **Core: End** tech tree (explicit research costs across all blocks).
 - **Pale Thresholds** (`pale-thresholds`, Sector 0) — Starter landing sector with fog of war enabled and a guided **first-time tutorial** (keeps the wave timer hidden/paused until you build 6 End Walls).
+- **Cyllium Ridge** (`cyllium-ridge`, Sector 1) — Attack sector featuring Ender Slate ridges, Cyllium deposits, and an enemy base to destroy.
 
 ### Core, Storage & Units
 - **Core: End** (`core-end`) — `3×3` starter command core with pulsing void glow.

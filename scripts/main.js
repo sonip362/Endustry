@@ -75,6 +75,7 @@ function setupEnderiaMusic() {
 
     var origMenu = Musics.menu;
     var origLaunch = Musics.launch;
+    var origEditor = Musics.editor;
     if (mMenu != null) {
         customMenuMusic = mMenu;
         customMenuMusic.setLooping(true);
@@ -82,6 +83,7 @@ function setupEnderiaMusic() {
             snd.stop();
             if (origMenu != null && origMenu.isPlaying()) origMenu.stop();
             if (origLaunch != null && origLaunch.isPlaying()) origLaunch.stop();
+            if (origEditor != null && origEditor.isPlaying()) origEditor.stop();
         } catch (err) { }
     }
 
@@ -95,18 +97,22 @@ function setupEnderiaMusic() {
     if (mInd != null) enderiaDarkMusic.add(mInd);
 
     // Keep menu music exclusively under our control so entering the campaign planet menu
-    // continues seamlessly from the exact playback position without restarting or fading.
+    // or map editor continues seamlessly from the exact playback position without restarting or fading.
     Events.run(Packages.mindustry.game.EventType.Trigger.update, run(function () {
         if (Vars.state == null || customMenuMusic == null) return;
         try {
             var vol = Core.settings.getInt("musicvol", 100) / 100.0;
             var inPlanetMenu = (Vars.ui != null && Vars.ui.planet != null && Vars.ui.planet.isShown());
-            if (Vars.state.isMenu() || inPlanetMenu) {
+            var inEditor = Vars.state.isEditor() || (Vars.ui != null && Vars.ui.editor != null && Vars.ui.editor.isShown());
+            if (Vars.state.isMenu() || inPlanetMenu || inEditor) {
                 if (origMenu != null && origMenu !== customMenuMusic && origMenu.isPlaying()) {
                     origMenu.stop();
                 }
                 if (origLaunch != null && origLaunch !== customMenuMusic && origLaunch.isPlaying()) {
                     origLaunch.stop();
+                }
+                if (origEditor != null && origEditor !== customMenuMusic && origEditor.isPlaying()) {
+                    origEditor.stop();
                 }
                 if (vol <= 0.001) {
                     if (customMenuMusic.isPlaying()) customMenuMusic.pause();
@@ -458,6 +464,79 @@ function setupEndapult() {
     });
 }
 
+function setupEndothermicDrill() {
+    var drill = getBlock("endothermic-drill");
+    if (drill == null) return;
+
+    var DrillBuild = Packages.mindustry.world.blocks.production.Drill.DrillBuild;
+    var endoreItem = Vars.content.item("endustry-endore");
+    var cylliumItem = Vars.content.item("endustry-cyllium-ore");
+
+    drill.buildType = prov(function () {
+        return extend(DrillBuild, drill, {
+            _bareSlateOnly: -1,
+            _prevEndore: 0,
+            _checkBareSlate: function () {
+                if (this.tile == null) return false;
+                var tx = this.tile.x;
+                var ty = this.tile.y;
+                var hasSlate = false;
+                var hasOre = false;
+                for (var dx = 0; dx <= 1; dx++) {
+                    for (var dy = 0; dy <= 1; dy++) {
+                        var t = Vars.world.tile(tx + dx, ty + dy);
+                        if (t == null) continue;
+                        if (t.overlay() != null && ("" + t.overlay().name) !== "air") {
+                            hasOre = true;
+                        }
+                        if (t.floor() != null && ("" + t.floor().name) === "endustry-ender-slate") {
+                            hasSlate = true;
+                        }
+                    }
+                }
+                return hasSlate && !hasOre;
+            },
+            updateTile: function () {
+                if (this._bareSlateOnly < 0) {
+                    this._bareSlateOnly = this._checkBareSlate() ? 1 : 0;
+                    this._prevEndore = (this.items != null && endoreItem != null) ? this.items.get(endoreItem) : 0;
+                }
+
+                var isBareSlate = (this._bareSlateOnly === 1);
+                var prevProg = this.progress;
+                this.super$updateTile();
+
+                if (isBareSlate) {
+                    // Slow bare Ender Slate extraction to ~30% of normal drill speed (~3.3x slower)
+                    var gain = this.progress - prevProg;
+                    if (gain > 0) {
+                        this.progress = prevProg + gain * 0.30;
+                    }
+
+                    // Rare 8% chance to pull out Cyllium Ore instead of Endore
+                    if (this.items != null && endoreItem != null && cylliumItem != null) {
+                        var curEndore = this.items.get(endoreItem);
+                        if (curEndore > this._prevEndore) {
+                            var added = curEndore - this._prevEndore;
+                            for (var i = 0; i < added; i++) {
+                                if (Math.random() < 0.08) {
+                                    this.items.remove(endoreItem, 1);
+                                    this.items.add(cylliumItem, 1);
+                                    this.dump(cylliumItem);
+                                }
+                            }
+                        }
+                        this._prevEndore = this.items.get(endoreItem);
+                        if (this.items.get(cylliumItem) > 0) {
+                            this.dump(cylliumItem);
+                        }
+                    }
+                }
+            }
+        });
+    });
+}
+
 function setupEndermiteFactorizer() {
     var factory = getBlock("endermite-factorizer");
     if (factory == null) return;
@@ -495,6 +574,10 @@ function setupEndermiteFactorizer() {
                 var delta = this.progress - prev;
                 if (delta > 0 && this._slateFrac > 0) {
                     this.progress += delta * 0.35 * this._slateFrac;
+                }
+                // Play factory construction loop directly while actively building a unit
+                if (delta > 0 && Vars.control != null && Vars.control.sound != null && factory.ambientSound != null) {
+                    Vars.control.sound.loop(factory.ambientSound, this, Math.min(1.0, factory.ambientSoundVolume * this.efficiency));
                 }
             },
             draw: function () {
@@ -611,9 +694,55 @@ function setupEnderiaMenu() {
     Log.info("[Endustry] Enabled starry void space menu background.");
 }
 
+function setupEnderiaLoadout() {
+    var enderia = Vars.content.planet("endustry-enderia");
+    var coreEnd = getBlock("core-end");
+    if (enderia == null || coreEnd == null) return;
+
+    enderia.defaultCore = coreEnd;
+    try {
+        var Schematic = Packages.mindustry.game.Schematic;
+        var Stile = Schematic.Stile;
+        var StringMap = Packages.arc.struct.StringMap;
+        var tiles = new Seq();
+        tiles.add(new Stile(coreEnd, 1, 1, null, 0));
+        var tags = new StringMap();
+        tags.put("name", "core-end");
+        var coreSchem = new Schematic(tiles, tags, 3, 3);
+
+        if (enderia.generator != null) {
+            enderia.generator.defaultLoadout = coreSchem;
+        }
+
+        // Exact v8 fix from LaunchLoadoutDialog.java L151 & L162-163:
+        // If universe.getLoadout(coreEnd) is null, Mindustry falls back to Blocks.coreShard (1000 Copper, 800 Lead).
+        if (Vars.schematics != null) {
+            var loadoutsMap = Vars.schematics.getLoadouts();
+            var list = loadoutsMap.get(coreEnd);
+            if (list == null) {
+                list = new Seq();
+                loadoutsMap.put(coreEnd, list);
+            }
+            if (list.isEmpty()) {
+                list.add(coreSchem);
+            }
+        }
+
+        if (Vars.universe != null) {
+            Vars.universe.updateLoadout(coreEnd, coreSchem);
+            var ItemSeq = Packages.mindustry.type.ItemSeq;
+            Vars.universe.updateLaunchResources(new ItemSeq());
+        }
+        Log.info("[Endustry] Registered Core: End loadout in schematics & universe (no Copper/Lead fallback).");
+    } catch (err) {
+        Log.err("[Endustry] Failed to set Enderia loadout: " + err);
+    }
+}
+
 Events.on(EventType.ClientLoadEvent, cons(function (e) {
     try {
         setupEndofluricPump();
+        setupEndothermicDrill();
         setupEndervineGenerator();
         setupCoreEnd();
         setupCylliumFoundry();
@@ -623,6 +752,7 @@ Events.on(EventType.ClientLoadEvent, cons(function (e) {
         setupEndermiteFactorizer();
         setupAmberWalls();
         applyCustomIcons();
+        setupEnderiaLoadout();
         setupEnderiaMenu();
         setupEnderiaMusic();
     } catch (err) {

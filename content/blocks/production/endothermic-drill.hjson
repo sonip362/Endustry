@@ -1,6 +1,6 @@
 type: Drill
 name: "Endothermic Drill"
-description: "An Erekir-style rotary mining drill infused with soft End-energy conduits. Extracts foundational End-dimension ores."
+description: "An Erekir-style rotary mining drill infused with soft End-energy conduits. Extracts foundational End-dimension ores. On bare Ender Slate, slowly extracts Endore with a rare chance of Cyllium Ore."
 size: 2
 tier: 2
 health: 260

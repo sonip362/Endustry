@@ -8,8 +8,8 @@ hasItems: true
 hasLiquids: true
 liquidCapacity: 30
 itemCapacity: 100
-ambientSound: loopBuild
-ambientSoundVolume: 0.06
+ambientSound: loopMachine
+ambientSoundVolume: 0.35
 consumes: {
   power: 2.0
   liquid: endoflurin/0.15
