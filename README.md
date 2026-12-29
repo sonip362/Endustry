@@ -9,8 +9,9 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/sonip362/Endustry?color=4dbba4" alt="License" /></a>
 </p>
 
+<p align="center">
 <img src="sprites-override/ui/logo.png" alt="Endustry Logo" width="520" />
-
+</p>
 
 # Endustry
 Endustry brings Minecraft's End dimension into Mindustry with **Planet Enderia**, natural Endore, Cyllium, and Amberite ores, Endoflurin pools, **Endapult** island launchers, flying **Endermites**, custom turrets, reactors, and original-style background music.
