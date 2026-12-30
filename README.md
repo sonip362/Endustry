@@ -68,6 +68,9 @@ Endustry brings Minecraft's End dimension into Mindustry with **Planet Enderia**
 1. Download `Endustry.zip` from [Releases](https://github.com/sonip362/Endustry/releases).
 2. Place it in your Mindustry `mods/` directory (`%APPDATA%\Mindustry\mods\`), or import it via **Mods → Import Mod** in-game.
 
+## Credits
+- **[Sh1penfire](https://github.com/Sh1penfire)** — Created the **Cyllivine Generator** sprite and helped guide development (Mindustry modder & spriter).
+
 ## Contributing & Security
 - See [CONTRIBUTING.md](CONTRIBUTING.md) and our LibreSprite palette at [docs/endustry-palette.gpl](docs/endustry-palette.gpl).
 - To report a security issue, see [SECURITY.md](SECURITY.md).
