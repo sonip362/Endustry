@@ -37,6 +37,7 @@ Endustry brings Minecraft's End dimension into Mindustry with **Planet Enderia**
 - **Cyllium Ore** (`cyllium-ore` / `ore-cyllium-ore`), **Cyllium Shard** (`cyllium-shard`)
 - **Amberite** (`amberite` / `ore-amberite`) — Hard golden-amber ore mined exclusively by Ambryonic Drill.
 - **Endoflurin** (`endoflurin` / `shallow-endoflurin`, `deep-endoflurin`) — Violet End fluid used as coolant and booster.
+- **Gases**: `Air` (`air`, drawn by the Air Extractor) and `Pressure` (`pressure`, compressed by the Atmospheric Compressor to drive Cyllium Ducts).
 - **Terrain Sets**: `End Stone` (`end-stone`, `end-stone-wall`, `end-boulder`) and `Ender Slate` (`ender-slate`, `ender-slate-wall`, `ender-boulder`).
 
 ### Production & Power
@@ -47,12 +48,15 @@ Endustry brings Minecraft's End dimension into Mindustry with **Planet Enderia**
 - **Cyllivine Generator** (`cyllivine-generator`) — `3×3` Cyllium Ore reactor (`1,260/s`) with soft yellow→orange→red side heat bars and Endoflurin cooling.
 - **Endryogenic Synthesiser** (`endryogenic-synthesiser`) — Refines Endore into End Shards.
 - **Cyllium Foundry** (`cyllium-foundry`) — `3×3` crafter refining Cyllium Ore into Cyllium Shards.
+- **Air Extractor** (`air-extractor`) — `1×1` intake that pulls ambient **Air** gas into liquid ducts.
+- **Atmospheric Compressor** (`atmospheric-compressor`) — `2×2` powered compressor (right side accepts `Air`, left side outputs `Pressure` gas for **Cyllium Ducts**).
 - **End Node** (`end-node`), **Large Amber Power Node** (`amber-power-node-large`), **Amber Battery** (`amber-battery`).
 
 ### Logistics
-- **Enduct Suite**: `Conveyor`, `Router`, `Distributor`, `Junction`, `Bridge`, `Unloader`, `Sorter`, `Inverted Sorter`, `Overflow Gate`, `Underflow Gate`.
+- **Enduct Suite**: `Enduct` (`enduct-conveyor`, starter duct), `Router`, `Distributor`, `Junction`, `Bridge`, `Unloader`, `Sorter`, `Inverted Sorter`, `Overflow Gate`, `Underflow Gate`.
+- **Pressurized Logistics**: `Cyllium Duct` (`cyllium-duct`, fast duct whose speed scales with **Pressure** gas and bursts if overpressurized) and `Pressure Coupler` (`pressure-coupler`, bridges normal `Enduct` lines to pressurized `Cyllium Ducts` while keeping pressure isolated; auto-orients its sprite to the neighboring ducts).
 - **Endapult** (`endapult`) — Compact `2×2` early-game island-to-island `MassDriver` with Salvo-style bending side rails and barrel recoil animation for launching and catching items.
-- **Endospheric Suite**: `Tube`, `Router`, `Tank`, `Junction`, `Bridge`.
+- **Endospheric Suite**: `Tube`, `Router`, `Container` (`2×2`), `Tank` (`3×3`), `Junction`, `Bridge`.
 
 ### Defense
 - **Endospectrum** (`endospectrum`) — `2×2` powered Salvo-style burst turret (`Endore`, `End Shard`, `Cyllium Ore`).

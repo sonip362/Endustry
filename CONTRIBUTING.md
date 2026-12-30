@@ -54,7 +54,7 @@ Thank you for helping build **Endustry**! All contributions—new blocks, pixel-
 
 When bundling `Endustry.zip`, include only:
 `mod.hjson`, `icon.png`, `bundles/`, `content/`, `maps/`, `music/`, `scripts/`, `sprites/`, and `sprites-override/`.
-Do **not** bundle `docs/`, `.github/`, `tools/`, `website/`, `reference_sprites/`, or unused source images.
+Do **not** bundle `docs/`, `.github/`, `tools/`, `website/`, `backups/`, `reference_sprites/`, `sprites/menu-bg.png`, or unused source images.
 
 ---
 
