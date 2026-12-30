@@ -1,13 +1,18 @@
-type: Duct
-name: "Enduct"
-description: "Basic armored duct. Moves items slowly without pressure."
+type: Conveyor
+name: "Enduct Conveyor"
+description: "An armored End-forged transport duct combining Erekir-style void-plated shielding with classic Serpulo belt mechanics."
 health: 75
-speed: 6.0
+speed: 0.06
+displayedSpeed: 8.4
+# Placeholder unlock until Core: End is added
 requirements: [
   endore/1
 ]
+
 junctionReplacement: enduct-junction
 bridgeReplacement: enduct-bridge
+
 category: distribution
+buildVisibility: hidden
 research: core-end
 alwaysUnlocked: true
