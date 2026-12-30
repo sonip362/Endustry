@@ -1,0 +1,17 @@
+type: Duct
+name: "Cyllium Duct"
+description: "Fast pressurized duct. Speed scales with pressure; bursts if overpressurized. Use a Pressure Coupler to connect to normal Enducts."
+health: 110
+speed: 2.8
+requirements: [
+  endore/1
+  cyllium-ore/1
+]
+category: distribution
+research: {
+  parent: enduct-conveyor
+  requirements: [
+    endore/120
+    cyllium-ore/60
+  ]
+}

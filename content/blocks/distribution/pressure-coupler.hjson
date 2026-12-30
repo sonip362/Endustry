@@ -1,0 +1,20 @@
+type: DuctRouter
+name: "Pressure Coupler"
+description: "Connects normal Enducts to pressurized Cyllium Ducts. Keeps pressure isolated to the Cyllium side."
+size: 1
+health: 95
+speed: 3.5
+configurable: false
+saveConfig: false
+requirements: [
+  endore/4
+  cyllium-ore/2
+]
+category: distribution
+research: {
+  parent: cyllium-duct
+  requirements: [
+    endore/80
+    cyllium-ore/45
+  ]
+}

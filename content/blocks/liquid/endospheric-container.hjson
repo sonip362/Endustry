@@ -1,0 +1,19 @@
+type: LiquidRouter
+name: "Endospheric Container"
+description: "A 2x2 pressurized container for storing liquids and gases."
+size: 2
+health: 200
+liquidCapacity: 700
+solid: true
+requirements: [
+  endore/16
+  cyllium-ore/10
+]
+category: liquid
+research: {
+  parent: endospheric-router
+  requirements: [
+    endore/120
+    cyllium-ore/60
+  ]
+}

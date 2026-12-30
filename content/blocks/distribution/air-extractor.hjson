@@ -1,0 +1,29 @@
+type: GenericCrafter
+name: "Air Extractor"
+description: "Draws ambient Air gas into connected liquid ducts for the Atmospheric Compressor."
+size: 1
+health: 120
+hasPower: true
+hasItems: false
+hasLiquids: true
+liquidCapacity: 20
+ignoreLiquidFullness: true
+craftTime: 60
+ambientSound: loopHum
+ambientSoundVolume: 0.05
+consumes: {
+  power: 0.5
+}
+outputLiquid: air/0.25
+requirements: [
+  endore/20
+  cyllium-ore/10
+]
+category: crafting
+research: {
+  parent: cyllium-duct
+  requirements: [
+    endore/60
+    cyllium-ore/35
+  ]
+}

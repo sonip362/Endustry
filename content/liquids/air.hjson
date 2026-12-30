@@ -1,0 +1,11 @@
+name: "Air"
+description: "Normal atmospheric gas. Feed into an Atmospheric Compressor to produce Pressure."
+gas: true
+color: "d4f1f4"
+barColor: "b0e0e6"
+lightColor: "d4f1f433"
+flammability: 0.0
+explosiveness: 0.0
+temperature: 0.5
+heatCapacity: 0.1
+alwaysUnlocked: true
