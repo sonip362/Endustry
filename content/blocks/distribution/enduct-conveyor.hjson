@@ -14,5 +14,4 @@ bridgeReplacement: enduct-bridge
 
 category: distribution
 buildVisibility: hidden
-research: core-end
 alwaysUnlocked: true

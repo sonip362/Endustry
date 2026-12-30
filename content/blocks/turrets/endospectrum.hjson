@@ -97,7 +97,6 @@ ammoTypes: {
   }
 }
 consumes: {
-  power: 1.5
   coolant: {
     amount: 0.2
     optional: true

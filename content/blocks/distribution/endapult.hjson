@@ -12,12 +12,9 @@ knockback: 2
 bulletSpeed: 5.5
 bulletLifetime: 200
 translation: 6
-hasPower: true
+hasPower: false
 hasItems: true
 outlineIcon: false
-consumes: {
-  power: 0.6
-}
 requirements: [
   endore/35
   end-shard/20

@@ -59,7 +59,7 @@ Endustry brings Minecraft's End dimension into Mindustry with **Planet Enderia**
 - **Endospheric Suite**: `Tube`, `Router`, `Container` (`2×2`), `Tank` (`3×3`), `Junction`, `Bridge`.
 
 ### Defense
-- **Endospectrum** (`endospectrum`) — `2×2` powered Salvo-style burst turret (`Endore`, `End Shard`, `Cyllium Ore`).
+- **Endospectrum** (`endospectrum`) — `2×2` Salvo-style burst turret (`Endore`, `End Shard`, `Cyllium Ore`).
 - **Cytrophillion Turret** (`cytrophillion-turret`) — `3×3` heavy cannon (`Cyllium Ore`, `Cyllium Shard`, `Amberite`) with Endoflurin, charge/cooldown, and heat indicators.
 - **Walls**: `End Wall` (`1×1` & `2×2`) and `Amber Wall` (`1×1` & `2×2` — insulated, absorbs lasers, deflects bullets with burning effect).
 

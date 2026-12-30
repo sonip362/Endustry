@@ -26,9 +26,9 @@ plans: [
   }
 ]
 requirements: [
-  endore/500
-  end-shard/125
-  cyllium-ore/200
+  endore/140
+  end-shard/50
+  cyllium-ore/60
 ]
 category: units
 research: {

@@ -143,7 +143,45 @@ function recomputePressureNetwork() {
     _pressDirty = false;
 }
 
+function migrateLegacyConveyors() {
+    if (Vars.world == null || Vars.world.tiles == null) return;
+    if (Vars.net != null && Vars.net.client()) return;
+    var legacy = getBlock("enduct-conveyor");
+    var nextDuct = getBlock("enduct");
+    if (legacy == null || nextDuct == null) return;
+
+    var w = Vars.world.width();
+    var h = Vars.world.height();
+    var converted = 0;
+    for (var tx = 0; tx < w; tx++) {
+        for (var ty = 0; ty < h; ty++) {
+            var t = Vars.world.tile(tx, ty);
+            if (t == null || t.build == null || t.block() !== legacy) continue;
+            var team = t.build.team;
+            var rot = t.build.rotation;
+            var carried = (t.build.items != null && t.build.items.total() > 0) ? t.build.items.first() : null;
+            t.setBlock(nextDuct, team, rot);
+            if (carried != null && t.build != null && t.build.items != null) {
+                t.build.items.add(carried, 1);
+            }
+            converted++;
+        }
+    }
+    if (converted > 0) {
+        _pressDirty = true;
+        Log.info("[Endustry] Migrated " + converted + " legacy enduct-conveyor tiles to new Enduct.");
+    }
+}
+
 function setupPressureLogistics() {
+    Events.on(EventType.WorldLoadEvent, cons(function (e) {
+        try {
+            migrateLegacyConveyors();
+        } catch (err) {
+            Log.err("[Endustry] Legacy conveyor migration failed: " + err);
+        }
+    }));
+
     Events.on(EventType.BlockBuildEndEvent, cons(function (e) {
         _pressDirty = true;
     }));
