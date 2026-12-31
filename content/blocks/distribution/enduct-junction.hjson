@@ -2,14 +2,15 @@ type: Junction
 name: "Enduct Junction"
 description: "Allows two Enduct Conveyor lines to cross over each other without mixing items."
 health: 60
-speed: 26
+speed: 6
 capacity: 6
+displayedSpeed: 10.9
 requirements: [
   endore/2
 ]
 category: distribution
 research: {
-  parent: enduct-conveyor
+  parent: enduct
   requirements: [
     endore/30
   ]

@@ -5,6 +5,7 @@ var getBlock = helpers.getBlock;
 // Pressurized Duct Logistics (Enduct, Cyllium Duct, Atmospheric Compressor, Pressure Coupler)
 // ==============================================================================
 var _pressureMap = {};       // "tileX,tileY" -> numeric pressure (0..2+)
+var _flowModeMap = {};       // "tileX,tileY" -> 0 (normal) | 1 (pressurized) (JS map survives Rhino proxy boundary!)
 var _pressTimer = 0;
 var _pressDirty = true;
 var MAX_PRESSURE_HOPS = 40;
@@ -13,6 +14,21 @@ var OVERPRESSURE_LIMIT = 1.35;
 
 function pKey(b) {
     return b.tile.x + "," + b.tile.y;
+}
+
+function getStoredFlowMode(b) {
+    if (b == null || b.tile == null) return -1;
+    var v = _flowModeMap[pKey(b)];
+    return (v === 0 || v === 1) ? v : -1;
+}
+
+function setStoredFlowMode(b, mode) {
+    if (b == null || b.tile == null) return;
+    if (mode === 0 || mode === 1) {
+        _flowModeMap[pKey(b)] = mode;
+    } else {
+        delete _flowModeMap[pKey(b)];
+    }
 }
 
 function getBlockPressure(b) {
@@ -174,7 +190,16 @@ function migrateLegacyConveyors() {
 }
 
 function setupPressureLogistics() {
+    // Force legacy Conveyor stub completely hidden from all build menus & editor
+    var legacyBlk = getBlock("enduct-conveyor");
+    if (legacyBlk != null) {
+        legacyBlk.buildVisibility = Packages.mindustry.world.meta.BuildVisibility.hidden;
+        legacyBlk.inEditor = false;
+        legacyBlk.alwaysUnlocked = false;
+    }
+
     Events.on(EventType.WorldLoadEvent, cons(function (e) {
+        _flowModeMap = {};
         try {
             migrateLegacyConveyors();
         } catch (err) {
@@ -308,14 +333,24 @@ function setupPressureLogistics() {
         });
     }
 
+    var getFlowMode = function (src) {
+        if (src == null || src.block == null) return -1;
+        var sn = "" + src.block.name;
+        if (isCouplerName(sn)) return -1; // Pressure Coupler resets/converts flow mode
+        if (isCylliumDuctName(sn)) return 1;
+        if (isEnductBlockName(sn)) return 0;
+        return getStoredFlowMode(src);
+    };
+
     // 2. Normal Enduct (starter Duct): blocks direct transfer from Cyllium Duct
+    // AND from any distribution block carrying pressurized items (must use a Pressure Coupler)
     var enduct = getBlock("enduct");
     if (enduct != null) {
         var DuctBuild = Packages.mindustry.world.blocks.distribution.Duct.DuctBuild;
         enduct.buildType = prov(function () {
             return extend(DuctBuild, enduct, {
                 acceptItem: function (source, item) {
-                    if (source != null && source.block != null && isCylliumDuctName("" + source.block.name)) {
+                    if (getFlowMode(source) === 1) {
                         return false;
                     }
                     return this.super$acceptItem(source, item);
@@ -361,7 +396,7 @@ function setupPressureLogistics() {
                     table.row();
                 },
                 acceptItem: function (source, item) {
-                    if (source != null && source.block != null && isEnductBlockName("" + source.block.name)) {
+                    if (getFlowMode(source) === 0) {
                         return false;
                     }
                     if (getBlockPressure(this) <= 0.01) {
@@ -458,14 +493,14 @@ function setupPressureLogistics() {
         }));
     }
 
-    // 4. Normal Enduct logistics blocks (Router/Distributor/Junction/Bridge/Sorter/Gates):
-    // Properly extend each Java Building class so acceptItem overrides work in Rhino JS.
-    // Allows normal<->normal OR pressurized<->pressurized, blocks mixing them directly.
+    // 4. Normal Enduct logistics blocks (Distributor/Bridge/Sorter/Gates):
+    // Properly extend each Java Building class so acceptItem/handleItem/updateTile work in Rhino JS.
+    // Stamps each held item's pressure origin (_pressMode: 0 normal, 1 pressurized, -1 neutral/empty),
+    // preventing pressurized items from leaking into normal Enducts (or vice versa) through ANY chain
+    // of distribution blocks unless a Pressure Coupler is placed between them.
     var distPkg = Packages.mindustry.world.blocks.distribution;
     var logisticSpecs = [
-        ["enduct-router", distPkg.Router.RouterBuild],
         ["enduct-distributor", distPkg.Router.RouterBuild],
-        ["enduct-junction", distPkg.Junction.JunctionBuild],
         ["enduct-bridge", distPkg.BufferedItemBridge.BufferedItemBridgeBuild],
         ["enduct-sorter", distPkg.Sorter.SorterBuild],
         ["enduct-inverted-sorter", distPkg.Sorter.SorterBuild],
@@ -473,33 +508,265 @@ function setupPressureLogistics() {
         ["enduct-underflow-gate", distPkg.OverflowGate.OverflowGateBuild]
     ];
 
-    var isSourcePressurized = function (src) {
-        if (src == null || src.block == null) return false;
-        var sn = "" + src.block.name;
-        if (isCylliumDuctName(sn)) return true;
-        return getBlockPressure(src) > 0.01;
-    };
-
     for (var li = 0; li < logisticSpecs.length; li++) {
         (function (blk, BuildCls) {
             if (blk == null || BuildCls == null) return;
             blk.buildType = prov(function () {
                 return extend(BuildCls, blk, {
-                    _pressMode: -1, // -1 unset, 0 normal, 1 pressurized
                     acceptItem: function (source, item) {
-                        if (source != null && source.block != null && !isCouplerName("" + source.block.name)) {
-                            var srcP = isSourcePressurized(source) ? 1 : 0;
-                            if (this._pressMode === -1) {
-                                this._pressMode = srcP;
-                            } else if (this._pressMode !== srcP) {
-                                return false;
-                            }
+                        var srcP = getFlowMode(source);
+                        var curP = getStoredFlowMode(this);
+                        var hasItems = (this.items != null && this.items.total() > 0);
+                        if (srcP >= 0 && curP >= 0 && curP !== srcP && hasItems) {
+                            return false;
                         }
-                        return this.super$acceptItem(source, item);
+                        // Temporarily expose incoming flow mode for instant pass-through blocks (Sorter/Gates)
+                        var prev = curP;
+                        if (srcP >= 0 && !hasItems) setStoredFlowMode(this, srcP);
+                        var ok = this.super$acceptItem(source, item);
+                        if (!ok && !hasItems) setStoredFlowMode(this, prev);
+                        return ok;
+                    },
+                    handleItem: function (source, item) {
+                        var srcP = getFlowMode(source);
+                        if (srcP >= 0) setStoredFlowMode(this, srcP);
+                        this.super$handleItem(source, item);
+                    },
+                    updateTile: function () {
+                        this.super$updateTile();
+                        if (this.items != null && this.items.total() === 0) {
+                            setStoredFlowMode(this, -1);
+                        }
                     }
                 });
             });
         })(getBlock(logisticSpecs[li][0]), logisticSpecs[li][1]);
+    }
+
+    // 4a. Enduct Router: same smoked-glass translucent design as junction + strict pressure isolation
+    // Uses Router.java's real target detection so items glide smoothly:
+    // input edge -> center (pauses cleanly if backed up) -> exact output edge at Enduct speed (6 ticks).
+    var rBlk = getBlock("enduct-router");
+    if (rBlk != null) {
+        try {
+            rBlk.drawCached = false;
+            rBlk.drawDynamic = true;
+        } catch (err) { }
+        var RouterBuild = distPkg.Router.RouterBuild;
+        var edgeOffset = function (self, other) {
+            if (other == null) return [0, 0];
+            var dx = other.x - self.x;
+            var dy = other.y - self.y;
+            var half = Vars.tilesize * 0.5;
+            if (Math.abs(dx) >= Math.abs(dy)) {
+                return [(dx >= 0 ? 1 : -1) * half, 0];
+            }
+            return [0, (dy >= 0 ? 1 : -1) * half];
+        };
+        rBlk.buildType = prov(function () {
+            return extend(RouterBuild, rBlk, {
+                _rAnims: null,
+                _ensureAnims: function () {
+                    if (this._rAnims == null) this._rAnims = [];
+                },
+                acceptItem: function (source, item) {
+                    var srcP = getFlowMode(source);
+                    var curP = getStoredFlowMode(this);
+                    var hasItems = (this.items != null && this.items.total() > 0);
+                    if (srcP >= 0 && curP >= 0 && curP !== srcP && hasItems) {
+                        return false;
+                    }
+                    return this.super$acceptItem(source, item);
+                },
+                handleItem: function (source, item) {
+                    var srcP = getFlowMode(source);
+                    if (srcP >= 0) setStoredFlowMode(this, srcP);
+                    this._ensureAnims();
+                    var off = edgeOffset(this, source);
+                    this._rAnims.push({
+                        item: item,
+                        fromX: off[0],
+                        fromY: off[1],
+                        toX: 0,
+                        toY: 0,
+                        prog: 0.0,
+                        exiting: false
+                    });
+                    if (this._rAnims.length > 6) this._rAnims.shift();
+                    this.super$handleItem(source, item);
+                },
+                updateTile: function () {
+                    var hadItem = (this.lastItem != null);
+                    var nextTarget = null;
+                    if (hadItem) {
+                        try {
+                            nextTarget = this.getTileTarget(this.lastItem, this.lastInput, false);
+                        } catch (err) { }
+                    }
+                    this.super$updateTile();
+
+                    var isEmpty = (this.items == null || this.items.total() === 0);
+                    if (isEmpty) {
+                        setStoredFlowMode(this, -1);
+                    }
+
+                    // If Router just forwarded its item out to nextTarget, stamp its exact exit edge
+                    if (hadItem && this.lastItem == null && this._rAnims != null) {
+                        var toOff = edgeOffset(this, nextTarget);
+                        for (var a = 0; a < this._rAnims.length; a++) {
+                            if (!this._rAnims[a].exiting) {
+                                this._rAnims[a].toX = toOff[0];
+                                this._rAnims[a].toY = toOff[1];
+                                this._rAnims[a].exiting = true;
+                                break;
+                            }
+                        }
+                    }
+
+                    // Advance every gliding visual item smoothly at Enduct speed (6 ticks across 1 tile)
+                    if (this._rAnims != null && this._rAnims.length > 0) {
+                        var step = Time.delta / 6.0;
+                        for (var i = this._rAnims.length - 1; i >= 0; i--) {
+                            var an = this._rAnims[i];
+                            if (an.exiting) {
+                                an.prog += step;
+                                if (an.prog >= 1.0) {
+                                    this._rAnims.splice(i, 1);
+                                }
+                            } else if (isEmpty) {
+                                // Safety: if item disappeared without a recorded exit, let it finish cleanly
+                                an.exiting = true;
+                            } else if (an.prog < 0.5) {
+                                // Glide into center and wait cleanly if all outputs are blocked
+                                an.prog = Math.min(0.5, an.prog + step);
+                            }
+                        }
+                    }
+                },
+                draw: function () {
+                    var base = Core.atlas.find("endustry-enduct-router-base");
+                    var top = Core.atlas.find("endustry-enduct-router-top");
+
+                    Draw.z(Layer.blockUnder + 0.05);
+                    if (base != null && base.found()) {
+                        Draw.rect(base, this.x, this.y);
+                    }
+
+                    // Draw gliding item(s) underneath the translucent smoked-glass side windows
+                    if (this._rAnims != null && this._rAnims.length > 0) {
+                        Draw.z(Layer.blockUnder + 0.1);
+                        for (var i = 0; i < this._rAnims.length; i++) {
+                            var an = this._rAnims[i];
+                            if (an.item == null) continue;
+                            var ix, iy;
+                            if (an.prog <= 0.5) {
+                                var t1 = an.prog * 2.0;
+                                ix = this.x + an.fromX * (1.0 - t1);
+                                iy = this.y + an.fromY * (1.0 - t1);
+                            } else {
+                                var t2 = (an.prog - 0.5) * 2.0;
+                                ix = this.x + an.toX * t2;
+                                iy = this.y + an.toY * t2;
+                            }
+                            Draw.rect(an.item.fullIcon, ix, iy, Vars.itemSize, Vars.itemSize);
+                        }
+                    }
+
+                    if (top != null && top.found()) {
+                        Draw.z(Layer.blockUnder + 0.2);
+                        Draw.rect(top, this.x, this.y);
+                    }
+                    Draw.reset();
+                }
+            });
+        });
+    }
+
+    // 4b. Enduct Junction: layered translucent top + pressure isolation
+    // IMPORTANT: Junction defaults to drawCached = true, drawDynamic = false in Mindustry v8,
+    // which freezes draw() into the static chunk cache! Set drawCached = false, drawDynamic = true
+    // and read the REAL DirectionalItemBuffer (buffers[dir][i], indexes[dir]) every frame.
+    var jBlk = getBlock("enduct-junction");
+    if (jBlk != null) {
+        jBlk.drawCached = false;
+        jBlk.drawDynamic = true;
+        var JunctionBuild = distPkg.Junction.JunctionBuild;
+        var BufferItemCls = Packages.mindustry.gen.BufferItem;
+        var jDirs = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+        jBlk.buildType = prov(function () {
+            return extend(JunctionBuild, jBlk, {
+                acceptItem: function (source, item) {
+                    if (source != null && source.block != null && !isCouplerName("" + source.block.name)) {
+                        var rel = source.relativeTo(this.tile);
+                        if (rel >= 0) {
+                            var dest = this.nearby(rel);
+                            if (dest != null && dest.block != null && !isCouplerName("" + dest.block.name)) {
+                                var sm = getFlowMode(source);
+                                var dm = getFlowMode(dest);
+                                var dName = "" + dest.block.name;
+                                if (dm === -1) {
+                                    if (isCylliumDuctName(dName)) dm = 1;
+                                    else if (isEnductBlockName(dName)) dm = 0;
+                                }
+                                // Block direct normal <-> pressurized transfer on the SAME crossing lane,
+                                // while allowing perpendicular Enduct and Cyllium Duct lanes to cross freely!
+                                if (sm >= 0 && dm >= 0 && sm !== dm) {
+                                    return false;
+                                }
+                            }
+                        }
+                    }
+                    return this.super$acceptItem(source, item);
+                },
+                draw: function () {
+                    var base = Core.atlas.find("endustry-enduct-junction-base");
+                    var top = Core.atlas.find("endustry-enduct-junction-top");
+
+                    Draw.z(Layer.blockUnder + 0.05);
+                    if (base != null && base.found()) {
+                        Draw.rect(base, this.x, this.y);
+                    }
+
+                    // Draw real buffered items sliding along their exact direction (0..3)
+                    // Items overlap freely when crossing or backed up, and stop smoothly at the exit
+                    var buf = this.buffer;
+                    if (buf != null && buf.buffers != null && buf.indexes != null) {
+                        var tScale = (this.timeScale > 0) ? this.timeScale : 1.0;
+                        var dur = Math.max(1.0, jBlk.speed / tScale);
+                        var half = Vars.tilesize * 0.5;
+                        var now = Time.time;
+
+                        Draw.z(Layer.blockUnder + 0.1);
+                        for (var d = 0; d < 4; d++) {
+                            var count = buf.indexes[d];
+                            if (count <= 0) continue;
+                            if (count > jBlk.capacity) count = jBlk.capacity;
+                            var dx = jDirs[d][0];
+                            var dy = jDirs[d][1];
+                            var arr = buf.buffers[d];
+
+                            // Draw back-to-front so newer items sit underneath older front items
+                            for (var i = count - 1; i >= 0; i--) {
+                                var packed = arr[i];
+                                var item = Vars.content.item(BufferItemCls.item(packed));
+                                if (item == null) continue;
+                                var elapsed = now - BufferItemCls.time(packed);
+                                if (elapsed < 0) elapsed = 0;
+                                var prog = Math.min(1.0, elapsed / dur);
+                                var off = -half + prog * Vars.tilesize;
+                                Draw.rect(item.fullIcon, this.x + dx * off, this.y + dy * off, Vars.itemSize, Vars.itemSize);
+                            }
+                        }
+                    }
+
+                    if (top != null && top.found()) {
+                        Draw.z(Layer.blockUnder + 0.2);
+                        Draw.rect(top, this.x, this.y);
+                    }
+                    Draw.reset();
+                }
+            });
+        });
     }
 
     Log.info("[Endustry] Initialized Pressurized Duct Logistics system.");

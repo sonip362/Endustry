@@ -14,4 +14,5 @@ bridgeReplacement: enduct-bridge
 
 category: distribution
 buildVisibility: hidden
-alwaysUnlocked: true
+inEditor: false
+alwaysUnlocked: false

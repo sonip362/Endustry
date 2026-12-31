@@ -13,7 +13,7 @@ requirements: [
 ]
 category: distribution
 research: {
-  parent: enduct-conveyor
+  parent: enduct
   requirements: [
     endore/75
   ]
