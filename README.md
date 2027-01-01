@@ -74,6 +74,7 @@ Endustry brings Minecraft's End dimension into Mindustry with **Planet Enderia**
 
 ## Credits
 - **[Sh1penfire](https://github.com/Sh1penfire)** — Created the **Cyllivine Generator** sprite and helped guide development (Mindustry modder & spriter).
+- **[Meleych (Melushka)](https://github.com/Meleych)** — Created the redesigned **Core: End** sprite.
 
 ## Contributing & Security
 - See [CONTRIBUTING.md](CONTRIBUTING.md) and our LibreSprite palette at [docs/endustry-palette.gpl](docs/endustry-palette.gpl).
