@@ -1,0 +1,4 @@
+name: "Missile Spent"
+permanent: true
+show: false
+color: "00000000"

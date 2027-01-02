@@ -193,7 +193,57 @@ function setupEndermiteFactorizer() {
 }
 
 
+function setupEndermiteRefactorizer() {
+    var refab = getBlock("endermite-refactorizer");
+    if (refab == null) return;
+
+    var inReg = Core.atlas.find("endustry-endermite-refactorizer-in");
+    var outReg = Core.atlas.find("endustry-endermite-refactorizer-out");
+    var topReg = Core.atlas.find("endustry-endermite-refactorizer-top");
+    if (inReg != null && inReg.found()) refab.inRegion = inReg;
+    if (outReg != null && outReg.found()) refab.outRegion = outReg;
+    if (topReg != null && topReg.found()) refab.topRegion = topReg;
+
+    var ReconstructorBuild = Packages.mindustry.world.blocks.units.Reconstructor.ReconstructorBuild;
+    refab.buildType = prov(function () {
+        return extend(ReconstructorBuild, refab, {
+            _slateFrac: -1,
+            _computeSlateFrac: function () {
+                if (this.tile == null) return 0;
+                var tx = this.tile.x;
+                var ty = this.tile.y;
+                var slate = 0;
+                for (var dx = -1; dx <= 1; dx++) {
+                    for (var dy = -1; dy <= 1; dy++) {
+                        var t = Vars.world.tile(tx + dx, ty + dy);
+                        if (t != null && t.floor() != null && ("" + t.floor().name) === "endustry-ender-slate") {
+                            slate++;
+                        }
+                    }
+                }
+                return slate / 9.0;
+            },
+            updateTile: function () {
+                if (this._slateFrac < 0) {
+                    this._slateFrac = this._computeSlateFrac();
+                }
+                var prev = this.progress;
+                this.super$updateTile();
+                var delta = this.progress - prev;
+                if (delta > 0 && this._slateFrac > 0) {
+                    this.progress += delta * 0.35 * this._slateFrac;
+                }
+                if (delta > 0 && Vars.control != null && Vars.control.sound != null && refab.ambientSound != null) {
+                    Vars.control.sound.loop(refab.ambientSound, this, Math.min(1.0, refab.ambientSoundVolume * this.efficiency));
+                }
+            }
+        });
+    });
+}
+
+
 exports.setupEndofluricPump = setupEndofluricPump;
 exports.setupCylliumFoundry = setupCylliumFoundry;
 exports.setupEndothermicDrill = setupEndothermicDrill;
 exports.setupEndermiteFactorizer = setupEndermiteFactorizer;
+exports.setupEndermiteRefactorizer = setupEndermiteRefactorizer;

@@ -1,0 +1,43 @@
+type: Reconstructor
+name: "Endermite Refactorizer"
+description: "3x3 aerial reconstructor. Upgrades Endermites into Cyllions using power, Endoflurin, End Shards, Cyllium Shards, and Amberite. Upgrades 35% faster on Ender Slate."
+size: 3
+health: 680
+constructTime: 1320
+hasPower: true
+hasItems: true
+hasLiquids: true
+liquidCapacity: 40
+itemCapacity: 120
+ambientSound: loopMachine
+ambientSoundVolume: 0.35
+consumes: {
+  power: 3.0
+  liquid: endoflurin/0.2
+  items: [
+    end-shard/35
+    cyllium-shard/25
+    amberite/20
+  ]
+}
+upgrades: [
+  [endermite, cyllion]
+]
+requirements: [
+  endore/180
+  end-shard/80
+  cyllium-ore/100
+  cyllium-shard/40
+  amberite/50
+]
+category: units
+research: {
+  parent: endermite-factorizer
+  requirements: [
+    endore/500
+    end-shard/200
+    cyllium-ore/260
+    cyllium-shard/120
+    amberite/150
+  ]
+}

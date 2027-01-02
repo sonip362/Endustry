@@ -5,7 +5,7 @@ function getBlock(name) {
 
 
 function applyCustomIcons() {
-    var iconBlocks = ["endofluric-pump", "endospectrum", "cyllium-foundry", "ambryonic-drill", "cytrophillion-turret", "endapult", "endermite-factorizer", "atmospheric-compressor", "pressure-coupler", "enduct-junction"];
+    var iconBlocks = ["endofluric-pump", "endospectrum", "cyllium-foundry", "ambryonic-drill", "cytrophillion-turret", "endapult", "endermite-factorizer", "endermite-refactorizer", "atmospheric-compressor", "pressure-coupler", "enduct-junction"];
     for (var i = 0; i < iconBlocks.length; i++) {
         var b = getBlock(iconBlocks[i]);
         var full = Core.atlas.find("endustry-" + iconBlocks[i] + "-full");

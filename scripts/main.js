@@ -14,6 +14,7 @@ var pressureLogistics = require("blocks/pressure-logistics");
 
 // Event-driven modules (register their own Trigger / WorldLoadEvent listeners)
 require("units/endreospore");
+require("units/cyllion");
 require("campaign/tutorial-pale-thresholds");
 require("campaign/tutorial-cyllium-ridge");
 
@@ -28,6 +29,7 @@ Events.on(EventType.ClientLoadEvent, cons(function (e) {
         turrets.setupCytrophillionTurret();
         endapult.setupEndapult();
         production.setupEndermiteFactorizer();
+        production.setupEndermiteRefactorizer();
         pressureLogistics.setupPressureLogistics();
         coreAndWalls.setupAmberWalls();
         helpers.applyCustomIcons();

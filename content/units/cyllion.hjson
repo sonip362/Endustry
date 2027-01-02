@@ -1,0 +1,61 @@
+name: "Cyllion"
+description: "Heavy Tier 2 flying skirmisher with fixed forward Cyllium blasters. Carries a single detachable nose missile that launches under player control for a massive blast."
+type: flying
+flying: true
+drawCell: true
+outlineColor: "383844"
+outlineRadius: 0
+health: 490
+armor: 3
+speed: 1.75
+accel: 0.08
+drag: 0.04
+rotateSpeed: 6.5
+hitSize: 15
+engineOffset: 7.0
+engineSize: 2.8
+engineColor: "edb8a3"
+targetAir: true
+targetGround: true
+research: {
+  parent: endermite-refactorizer
+  requirements: [
+    endore/360
+    end-shard/160
+    cyllium-ore/180
+    cyllium-shard/60
+  ]
+}
+weapons: [
+  {
+    name: ""
+    x: 1.25
+    y: 7.375
+    mirror: true
+    alternate: true
+    top: false
+    rotate: false
+    reload: 18
+    recoil: 0
+    shootY: 0
+    shootSound: shootAlpha
+    ejectEffect: none
+    bullet: {
+      type: BasicBulletType
+      speed: 6.5
+      damage: 26
+      lifetime: 28
+      width: 6.5
+      height: 10.0
+      pierce: true
+      pierceCap: 2
+      frontColor: "fff4ee"
+      backColor: "edb8a3"
+      trailColor: "e5c2aa"
+      trailWidth: 1.8
+      trailLength: 6
+      hitEffect: hitLaser
+      despawnEffect: hitLaser
+    }
+  }
+]

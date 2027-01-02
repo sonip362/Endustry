@@ -4,6 +4,7 @@
 # Local tooling, website & reference images
 tools/
 website/
+reference_sprites/
 *.jpg
 *.jpeg
 
